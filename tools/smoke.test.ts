@@ -95,6 +95,18 @@ test('a page is Markdown at its .md address and for a client that asks for it', 
   }
 })
 
+test('the changelog lists the releases, filters them, and is Markdown too', async () => {
+  // GitHub answers, or the entries in src/changelog/notes.ts do. Both have this release.
+  const { body } = await load('/docs/changelog')
+  assert.ok(body.includes('id="v0.16.0"'))
+  const { body: github } = await load('/docs/changelog?area=github')
+  assert.ok(github.includes('id="nd-page"') && !github.includes('id="v0.16.1"'))
+  const { body: markdown, response } = await load('/docs/changelog.md')
+  assert.match(markdown, /^# Changelog\n/u)
+  assert.match(markdown, /^## v0\.16\.0 \(2026-11-22\)$/mu)
+  assert.equal(response.headers.get('cache-control'), 'public, max-age=300')
+})
+
 test('search finds a page and the sitemap lists them all', async () => {
   assert.ok(
     (JSON.parse(await search('worktree')) as { url: string }[]).some(({ url }) =>

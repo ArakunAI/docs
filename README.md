@@ -31,6 +31,7 @@ pnpm dev          # http://localhost:3000/docs
 | `public/docs/images/` | The images                                                        |
 | `src/facts.ts`        | The version, install URLs and other facts pages share             |
 | `src/routes/`         | The pages, search, `llms.txt`, `llms-full.txt` and the sitemap    |
+| `src/changelog/`      | The releases on the changelog page                                |
 | `src/components/`     | What a page can show, the 404 and the "Did this page help?" block |
 | `src/styles.css`      | The brand's colors and fonts, under Fumadocs' names               |
 | `vite/content.ts`     | Turns pages into Markdown for agents, and checks them             |
@@ -51,7 +52,7 @@ pnpm dev          # http://localhost:3000/docs
 2. Add the slug to its group in `content/docs/meta.json`. A group starts with
    `---[Icon]Name---`. The icons are listed in `src/lib/source.tsx`.
 3. Link to other pages as `/docs/<slug>` or `/docs/<slug>#<heading>`. Link to the website
-   with its full URL, such as `https://arakun.ai/changelog`.
+   with its full URL, such as `https://arakun.ai/download`.
 4. Write a fact as `{{version}}`, `{{installUrl}}`, `{{installServerUrl}}` or
    `{{privacyEmail}}`. Not in the frontmatter: write it out there.
 
@@ -100,6 +101,38 @@ The docs describe one release, the `version` in `src/facts.ts`. After a release,
 runs the `docs-sync` skill (`.claude/skills/docs-sync/SKILL.md`) with a coding agent, or
 follows its steps by hand. It finds what changed in the app, updates the pages, then the
 version.
+
+## The changelog
+
+`/docs/changelog` is `content/docs/changelog.mdx` with every release of the app under it.
+Publish a release on GitHub and it shows within ten minutes. No deploy is needed.
+
+- `src/changelog/releases.ts` asks GitHub at most once every ten minutes and remembers the
+  answer. If GitHub can't be reached, the page shows the last answer, and without one, the
+  releases in `src/changelog/notes.ts`. Drafts and nightlies are left out.
+- What a release says comes from the top of its notes on GitHub. The app's version bump
+  writes it there, in this shape (`src/changelog/entry.ts`):
+
+  ```md
+  ## Smoother drawing and a session tree
+
+  - **Sessions:** Every session is in a tree in the sidebar.
+  - **Fixes:** A long subagent list scrolls.
+  ```
+
+- To correct an entry, edit the release on GitHub, or add it to `src/changelog/notes.ts`,
+  which wins.
+- `src/changelog/areas.ts` puts the area names in the categories of the filter. A new name
+  is under "Other" until you add it there.
+- `arakun.ai/changelog` is the old address. The website redirects it here, and a link to one
+  release (`#v0.51.0`) still lands on it, so keep the tag as the heading's id.
+
+GitHub allows 60 requests an hour per address, and other Workers share ours. The Worker
+secret `GITHUB_TOKEN` raises that to 5000. A token with no scopes is enough:
+
+```sh
+pnpm exec cf workers secrets update GITHUB_TOKEN --worker arakun-docs
+```
 
 ## For machines
 

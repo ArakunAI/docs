@@ -137,6 +137,51 @@ h3 {
   text-underline-offset: 4px;
 }
 
+/* Under a release's name: its date, and where it is on GitHub. */
+.release-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-block: 4px 16px;
+  font-size: 0.875rem;
+  color: var(--color-fd-muted-foreground);
+}
+.release-link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-fd-border);
+  text-underline-offset: 4px;
+}
+.release-link:hover {
+  color: var(--color-fd-foreground);
+}
+
+/* The changelog's filter: chips that wrap. */
+.area-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 24px;
+  font-size: 0.875rem;
+}
+.area-chip {
+  padding: 4px 12px;
+  color: var(--color-fd-muted-foreground);
+  border: 1px solid var(--color-fd-border);
+  border-radius: 999px;
+}
+.area-chip:hover {
+  color: var(--color-fd-foreground);
+  background: var(--color-fd-accent);
+}
+.area-chip[aria-current] {
+  color: var(--color-fd-primary);
+  border-color: var(--color-fd-primary);
+}
+.area-chip .count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
 /* Room for the copy button, so it never covers the end of a command. The class three times
    outweighs Fumadocs' own rule for this variable. */
 .shiki.shiki.shiki {
