@@ -120,8 +120,17 @@ the files are in a `docs/` folder: the build's in `docs/assets/` (`vite.config.t
 ours in `public/docs/`. `pnpm smoke` fails when a page names a file that is anywhere else.
 
 The two Workers share the visitor's browser storage. The theme (`theme`) and the answer to
-the cookie banner (`analytics-consent`) come from the website. PostHog loads only when that
-answer is yes. There is no banner here.
+the cookie banner (`analytics-consent`) come from the website. There is no banner here.
+
+### What is measured
+
+PostHog counts visits the way the website does (`src/lib/analytics.ts`). It sets its cookie
+only when the visitor accepted the website's banner. For everyone else it runs cookieless
+and keeps no id in the browser. It never starts on localhost.
+
+What a reader types in the search is not kept. The browser sends it in the body of a
+request, because the Worker's logs keep one address in ten and never a body. The search
+dialog has the class `ph-no-capture`, so PostHog skips it.
 
 ### Deploy
 
@@ -135,13 +144,21 @@ environment `production` and needs:
 By hand, `pnpm run deploy` builds and deploys. `pnpm exec cf deploy --prebuilt --dry-run`
 checks the last build and uploads nothing.
 
+Search engines find new pages in the sitemap by themselves. To tell Bing and others at once,
+run this in the website's repository after a deploy. This one has no tool of its own for it.
+
+```sh
+node tools/indexnow.ts --sitemap https://arakun.ai/docs/sitemap.xml
+```
+
 ### Roll back
 
 - **One bad release:** deploy an earlier commit, or pick the earlier version of
   `arakun-docs` in the Cloudflare dashboard.
 - **Everything:** delete the route `arakun.ai/docs*` from the zone arakun.ai, and set
   `DEPLOY_ENABLED` to `false` so the next push does not add it again. The website's Worker
-  then answers `/docs`, which works for as long as it still has its own copy of the docs.
+  then answers `/docs`. It has docs of its own only in versions from before they moved
+  here, so deploy one of those too. A newer one answers with a 404.
 
 ## License
 
