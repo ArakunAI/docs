@@ -1,0 +1,119 @@
+---
+title: Keep secrets in a keychain
+description: "Save an API key once and let agents use it in the projects you allow, on all your computers and in cloud environments."
+sidebarTitle: Keychain
+---
+
+The keychain keeps secrets, such as API keys, for your Arakun account. You save one once, and agents can use it on your computers and in your [cloud environments](/docs/server#cloud-environments).
+
+For a secret that only one project needs, you can also [save it for that project](/docs/start-a-session#save-a-secret-for-the-project). That needs no account.
+
+## Make a keychain
+
+<Steps>
+<Step>
+
+**Open the page**
+
+Open Settings › Keychain and sign in to your Arakun account if you haven't.
+
+</Step>
+<Step>
+
+**Make it**
+
+Press **Make a keychain**.
+
+</Step>
+<Step>
+
+**Save the recovery code**
+
+Arakun shows the code only once. Put it somewhere safe, such as a password manager, and tick **I wrote it down**.
+
+</Step>
+</Steps>
+
+<Callout type="warn">
+If you lose every approved device, only the recovery code opens the keychain. Arakun cannot reset it.
+</Callout>
+
+## Add a secret
+
+Press **Add a secret** and fill in:
+
+- **Name:** what you call it, such as "Stripe test key".
+- **Value:** the key or token. When Arakun knows a key by how it starts, such as Anthropic's or Stripe's, it fills in the rest.
+- **Works at these hosts:** where a cloud environment may send it, such as `api.stripe.com`. `*.example.com` covers every name under it.
+- **Variable:** the environment variable agents in cloud environments find it in, such as `STRIPE_API_KEY`.
+- **Where it works:** your computers, every cloud environment, or the ones you pick.
+
+An agent can do anything the key allows at those hosts, so use a key with few permissions. No screen shows the value again after you save it.
+
+There are two more ways to add one:
+
+- **Save to keychain** on the card an agent [asks for a secret](/docs/start-a-session#when-the-agent-needs-a-secret) with. It is there when the card has one field.
+- **Move to keychain** on a secret in Settings › Project › Saved secrets.
+
+The keychain takes no Claude plan sign-in, because Anthropic doesn't let other apps store one. Use an API key, or sign in to Claude Code in the cloud environment.
+
+## Let agents use it
+
+### On your computers
+
+The first time an agent of a project wants a secret, its session asks "Use Stripe test key from your keychain?".
+
+- **Allow in this project** lets every agent of the project use the secrets that work on your computers. Their commands can read the values.
+- **Decline** holds until that agent starts again.
+
+You answer in the session itself. A notice, the quick view and `arakun agent approve` can't answer for you. Settings › Project › **Use the keychain** changes the answer later.
+
+Agents find the secrets with `list_saved_secrets` and `use_saved_secret`, next to the project's own.
+
+### In a cloud environment
+
+Agents there don't ask, and never see the value. The variable holds a stand-in, and Arakun's cloud puts the real value in a request on its way to one of the secret's hosts.
+
+A cloud environment you make in Arakun gets its secrets while it is set up, again after a restore, and when you change one. Any other shows **Unlock** on its page in the [Computers tab](/docs/server#the-computers-tab). Unlock it only if you made it.
+
+On that page:
+
+- **Take back** takes one secret away from the environment, also from sessions that run. **Give back** returns it.
+- **Lock** takes all of them.
+
+## Add another device
+
+<Steps>
+<Step>
+
+**Ask to join**
+
+On the new device, open Settings › Keychain and press **Ask to join**. It shows six numbers.
+
+</Step>
+<Step>
+
+**Compare the numbers**
+
+On a device that can open the keychain, go to Settings › Keychain and press **Compare**. Check that both show the same numbers, and say so on both. If they differ, decline: someone may be trying to read your keychain.
+
+</Step>
+</Steps>
+
+The keychain then opens on the new device by itself. Without another device, press **Use the recovery code**.
+
+**Remove** on a device shuts it out and gives you a new recovery code. That device could read your secrets until then, so replace the ones that matter at their services.
+
+## On the phone
+
+The iOS and Android app has the same page and buttons. While it is open, it gives your cloud environments their secrets too. It can tell you when one waits for them, with **Notifications on this phone** on.
+
+The [phone page](/docs/phone-remote) in a browser can't open a keychain.
+
+## Who can read it
+
+Your device encrypts the keychain before it leaves, with a key only your approved devices and the recovery code can open. Arakun's cloud can't read the values, names, hosts or variables. It can read your devices' names and when the keychain last changed.
+
+A cloud environment is different, because it works while your devices are off. When you give it a secret, Arakun's cloud can read that secret until you take it back or remove the environment.
+
+Without a connection you can see the last copy, but not change it.

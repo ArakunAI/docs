@@ -10,7 +10,7 @@ Terminals and agents started by Arakun get `ARAKUN_SOCKET` and `arakun` on their
 In a session, an agent's `arakun` command shows as what it does, such as "Search memory", "Click" or "New agent". Open the row to see the command and its output. A line that does more than the `arakun` command, such as a pipe, shows the command as typed.
 
 <Callout type="info" title="Sandboxed agents">
-An agent in a sandboxed project reaches Arakun through a socket of its own. That socket refuses `arakun run`, `arakun agent` and anything else that would act outside the sandbox.
+An agent in a sandboxed project reaches Arakun through a socket of its own. That socket refuses `arakun run` and anything else that would act outside the sandbox. It takes `arakun agent` only from a session that [leads a swarm](/docs/swarms#in-a-sandboxed-project), for its own workers.
 </Callout>
 
 ## Everyday commands
@@ -137,6 +137,7 @@ arakun agent start --headless <prompt>       # a headless agent that goes on wit
 arakun agent start --server <prompt>         # a session on the Arakun server on this machine
 arakun agent start --after <id> <prompt>     # start once session <id> finishes
 arakun agent start --report <prompt>         # send its last message back after each turn
+arakun agent start --captain <prompt>        # lead a swarm: split the goal over workers
 arakun agent ls                              # the sessions and their status
 arakun agent ls --working -n 10              # only working sessions, the 10 newest
 arakun agent status <id>                     # working, waiting, idle or error
@@ -144,6 +145,7 @@ arakun agent wait <id>                       # wait until it stops working
 arakun agent wait --any <id> <id>            # wait until the first of several stops
 arakun agent pending                         # tool calls agents wait on you for
 arakun agent approve <id> [req_id]           # or deny
+arakun agent stop <id>                       # stop its turn, or take a waiting start out of the line
 ```
 
 `arakun agent start` starts an agent and prints its id. Without a flag it starts in the window, and `--agent` is `claude`, `opencode` or `workers-ai`. `--headless` is the same as `arakun agent run`, and `--server` the same as `arakun server new`, with any agent the server runs. `arakun agent new` still starts a session in the window, with the agent picked by its model.
@@ -152,9 +154,25 @@ In the window, `--worktree` gives the new session a fresh git worktree, so sever
 
 Run from a session, `--report` sends the new session's last message, up to 4,000 bytes, to that session as a prompt each time one of its turns ends, so there is no need to wait for it. A turn that failed sends its error, and a turn that was stopped sends nothing. Reports that come while the session works, asks something or waits for its usage limit reach it together in its next turn. `--lean` starts a Claude Code session without its tools for subagents, workflows, wake-ups and question cards, which saves about 9,500 tokens in each request. That session can't start subagents and asks its questions in its reply. It stays lean when its agent starts again. `arakun agent new` takes both flags too.
 
+`--captain` has the new session [lead a swarm](/docs/swarms). A start that waits, with `--after` or because the swarm is full, prints `queued`, a ticket such as `q3` and why, instead of an id. `status`, `wait` and `stop` take the ticket like an id.
+
 `arakun agent wait` takes several ids and waits until all of them stop working, at most 3600 seconds. With `--any` it returns as soon as the first one stops. `arakun agent pending` lists what headless agents and sessions in the window wait on you for. For a session in the window, `approve` and `deny` need no `req_id`.
 
 See [Headless agents](/docs/headless-agents).
+
+</Accordion>
+<Accordion title="History and undo">
+
+```sh
+arakun vcs log                        # what each turn did to this environment's files and branch
+arakun vcs undo                       # take back the newest entry
+arakun vcs blame <file>               # who wrote each line
+arakun vcs conflicts                  # which files would conflict before a merge
+arakun vcs sync                       # bring this branch onto its base branch
+arakun vcs land <environment>         # merge another environment's branch into this one
+```
+
+`arakun vcs help` lists the rest. See [History and undo](/docs/history-and-undo).
 
 </Accordion>
 <Accordion title="GitHub">
@@ -236,7 +254,7 @@ A running Arakun installs the update when it quits. Nightly builds can break. Se
 
 ## Without a running Arakun
 
-These work with the app closed: `arakun --version`, `arakun shrink`, `arakun fetch`, `arakun crawl`, `arakun mem`, `arakun linear`, `arakun island` and [headless agents](/docs/headless-agents).
+These work with the app closed: `arakun --version`, `arakun shrink`, `arakun fetch`, `arakun crawl`, `arakun mem`, `arakun vcs`, `arakun linear`, `arakun island` and [headless agents](/docs/headless-agents).
 
 ## Open the palette from anywhere
 

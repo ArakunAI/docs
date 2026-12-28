@@ -1,13 +1,13 @@
 ---
 title: Make it yours
-description: "Change Arakun's colors, shape and sidebar in the Customize panel, share a look as one line, and calm the motion."
+description: "Change Arakun's colors and shape in the Customize panel, arrange the sidebar in place, share a look as one line, and calm the motion."
 ---
 
 import { EyeOff, PanelsTopLeft } from 'lucide-react'
 
 ## Open Customize
 
-The Customize panel opens at the right of the window, where the workspace panel is, so the work stays in view while you change it. Open it with any of these:
+The Customize panel holds the colors and the shape. It opens at the right of the window, where the workspace panel is, so the work stays in view while you change it. Open it with any of these:
 
 - `Customize` in the palette,
 - the View menu, on macOS,
@@ -41,35 +41,68 @@ Text size and Glass are here too. **Reset shape** goes back to the defaults.
 
 ## Sidebar
 
-Start from a preset: Needs you first, Switcher or View strip. A preset lays out the pieces and keeps the style you chose. These settings change the whole sidebar: Style (Card, Flush, Floating), Rows, Width, Side, what <kbd>Ctrl+B</kbd> does, Counters and Shortcuts.
+You change the sidebar where it is. Right-click a piece, such as Settings, a view, plan usage, your account or the row of profiles, to open its options beside it: a drawing of the piece, with a chip for each part. Click a part or its chip to show or hide it.
 
-**Needs you first**, the default, puts Search and the Inbox on top, then Needs you (the sessions of every project that wait on you or failed, the pull requests whose review is asked of you, and the projects whose default branch failed its checks), then every project with its sessions, their finished ones folded into one "done" line. Below them it names three views (Runs, Branches and GitHub), then **More views** for the rest. It puts plan usage on one line above Settings: 5h, a bar and the percentage. The **Switcher** is the same with only the open project and its environments.
+- A view can hide its count, **More views** its dot, and Search and Settings their shortcut.
+- Plan usage is a card or a line, with the 5-hour and weekly limits you pick and the plans it shows. With every plan hidden, the line still reads Usage. A click on it opens the Usage tab.
+- Your account shows its picture, its name and how you signed in, or not.
+- **In a row of icons** puts a group of small pieces on one row, or gives each a row.
+- The button in the corner takes the piece out. A note at the foot of the sidebar then offers **Undo** for ten seconds.
 
-- Add a view from the chips to give it a row. Remove its row and it moves to More views.
-- Select Usage to switch between the card and the line.
-- Click the usage card or line to open the Usage tab. Right-click it, or use the card's ⋯, to pick which plans it shows. With every plan hidden, the line still reads Usage.
+For the projects, right-click the empty part of the sidebar and choose **Options for this list**.
+
+### Arrange the sidebar
+
+**Arrange sidebar** outlines every piece. Open it from the sidebar's right-click menu, the palette, or View › Arrange Sidebar on macOS.
+
+- Click a piece for its options. The arrows there move it a step up or down.
+- Drag a piece to another place. A line shows where it lands between two pieces. In the empty part an outline does, and the piece stays at that height. <kbd>Esc</kbd> leaves it where it was.
+- The **×** on a piece takes it out. A view you take out moves to **More views**.
+
+The bar on top has undo and redo (<kbd>Ctrl+Z</kbd> and <kbd>Ctrl+Shift+Z</kbd>), **+**, **Look** and **Done** (or <kbd>Esc</kbd>).
+
+**+** lists what the sidebar doesn't hold yet, with a search. <kbd>Enter</kbd> or a click adds a row, and you can drag it to its place. It also adds a link, a command or the tab on screen as a pin. Pins show in the Pinned list at the top of the sidebar, with what you pinned in the [palette](/docs/the-palette), and are kept in `pins.json`. Right-click a pin to move it or unpin it. A command pin runs in a new terminal of the open environment.
+
+**Look** is for the sidebar as a whole:
+
+- the side, the width and the height of the rows,
+- a [layout](#layouts) to start from,
+- the style: Flush, Card or Floating,
+- what <kbd>Ctrl+B</kbd> leaves,
+- a color for the sidebar's ground.
+
+**Reset** goes back to the default layout and width. **Export** copies the layout as text, and **Import** reads one from the clipboard.
+
+### Layouts
+
+A layout places the pieces and keeps the style you chose.
+
+**Needs you first**, the default, puts Search and the Inbox on top, then Needs you (the sessions of every project that wait on you or failed, the pull requests whose review is asked of you, and the projects whose default branch failed its checks), then every project with its sessions, their finished ones folded into one "done" line. Below them it names three views (Runs, Branches and GitHub), then **More views** for the rest. It puts plan usage on one line above Settings: 5h, a bar and the percentage.
+
+The **Switcher** is the same with only the open project and its environments.
+
+**View strip** puts a 40 px strip of tiles at the window's edge: Sessions, Inbox, Team and the views, More views, then plan usage, Settings and the account at its foot. Beside it, a panel holds only the sessions, the full height, with New session at its foot. Point at a tile to see its name and a live line under it, such as how many sessions need you. <kbd>Ctrl+B</kbd>, or the Sessions tile, hides the panel and keeps the strip. While you arrange the sidebar, the strip shows as a list like the rest.
+
+**Profiles** shows your projects in groups. See [Group projects in profiles](/docs/arrange-sessions-and-tabs#group-projects-in-profiles).
+
 - A sidebar saved on the Switcher, the default before, moves to Needs you first once and keeps its style. A layout you arranged yourself stays as it is.
 - A sidebar saved as one of the presets Arakun had before (Focused, Developer, Notion, Icons, Everything) moves to Needs you first and keeps its style, so one saved as Icons stays narrowed to icons.
+- Every layout holds the User row, a button where you sign in to your Arakun account. A layout saved without it gets it once, next to Help.
 
-**View strip** puts a 40 px strip of tiles at the window's edge: Sessions, Inbox, Team and the views, More views, then plan usage, Settings and the account at its foot. Beside it, a panel holds only the sessions, the full height, with New session at its foot. Point at a tile to see its name and a live line under it, such as how many sessions need you. <kbd>Ctrl+B</kbd>, or the Sessions tile, hides the panel and keeps the strip.
+### A sidebar per profile
 
-When <kbd>Ctrl+B</kbd> folds the sidebar to icons, it shows one tile per project. A dot gives the project's worst state (amber needs you, red failed, blue working), and a marker shows the open one. Point at a tile to see that project's sessions and New session beside it. A click on a session opens it, and <kbd>Esc</kbd> or moving the pointer away closes the list. From the keyboard, <kbd>Alt+1</kbd> to <kbd>Alt+9</kbd> open that list for the first nine projects. <kbd>Up</kbd> and <kbd>Down</kbd> move through it, and <kbd>Enter</kbd> opens a session or starts one. Search, the Inbox, Add project, More views, Settings and the account stay. The other views wait in More views.
+With [profiles](/docs/arrange-sessions-and-tabs#group-projects-in-profiles), each one can look its own way. The tabs at the top of **Look** say whose sidebar you change. **All** is the one the profiles share. A change on a profile's own tab counts for that profile alone, and a dot marks the profiles that have their own.
 
-Every preset holds the User row, a button where you sign in to your Arakun account. A layout saved without it gets it once, next to Help.
+Only what differs is kept, so a later change to the shared sidebar still reaches the rest. **Use the shared one** drops a profile's own. While a profile with its own sidebar shows, **Arrange sidebar** and a right-click change that one. The side and what <kbd>Ctrl+B</kbd> leaves are the same for all.
 
-While the Sidebar tab is open, you arrange the sidebar:
+### The sidebar as icons
 
-- The segments come from the preset. Each one shows with its outline.
-- A click on a piece selects it. The tab then shows its options, such as the projects' environments and changes, or the usage card or line.
-- Chips add a view the sidebar doesn't hold yet, into the segment of the selected piece.
-- **Link…**, **Command…** and **This tab** (the page or file on screen) pin it instead. Pins show in the Pinned list at the top of the sidebar, with what you pinned in the [palette](/docs/the-palette), and are kept in `pins.json`. Right-click a pin there to move it or unpin it. A command pin runs in a new terminal of the open environment.
-- Drag pieces into another order on the sidebar itself. The button on a piece takes it out.
-- The panel's header has undo and redo.
+When <kbd>Ctrl+B</kbd> folds the sidebar to icons, it shows one tile per project. A dot gives the project's worst state (amber needs you, red failed, blue working), and a marker shows the open one. Point at a tile to see that project's sessions and New session beside it. A click on a session opens it, and <kbd>Esc</kbd> or moving the pointer away closes the list.
 
-**Done** closes the panel. **Customize sidebar…** in the sidebar's right-click menu opens this tab. **Reset sidebar** goes back to the default layout and width.
+From the keyboard, <kbd>Alt+1</kbd> to <kbd>Alt+9</kbd> open that list for the first nine projects. <kbd>Up</kbd> and <kbd>Down</kbd> move through it, and <kbd>Enter</kbd> opens a session or starts one. Search, the Inbox, Add project, More views, Settings and the account stay. The other views wait in More views.
 
 <Callout type="idea">
-A segment with a title folds with a click on it. Folded, it says how many pieces it holds, with a dot when one of them wants you. A segment you emptied by hand hides outside Customize.
+A segment with a title folds with a click on it. Folded, it says how many pieces it holds, with a dot when one of them wants you. A segment you emptied by hand hides outside Arrange sidebar.
 </Callout>
 
 ## Share a look

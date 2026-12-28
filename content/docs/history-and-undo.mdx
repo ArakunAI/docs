@@ -1,0 +1,136 @@
+---
+title: Undo what an agent did
+description: "See what each turn did to your files and branch, take any of it back, see who wrote each line, and find conflicts before you merge."
+sidebarTitle: History and undo
+---
+
+Arakun keeps the files of an environment when a turn starts and when it ends. So you can take back anything an agent did, also a commit or a `git reset --hard`.
+
+## Undo a turn
+
+The **History** section of the Changes tab, under the files, has a row for each turn that changed files or moved the branch. It also has rows for what happened between turns, such as your own commits and edits.
+
+Click a row to see what it changed as a diff, with two buttons:
+
+- **Undo** puts back the files that entry changed. If it moved the branch, with a commit, a reset or a rebase, the branch goes back too.
+- **Restore files to here** puts the files back as they were after that entry.
+
+After an undo, a note says what went back. The undo is an entry itself, so you can undo it too.
+
+| Keys | What they do |
+| --- | --- |
+| <kbd>↑</kbd> and <kbd>↓</kbd> | Move through the rows |
+| <kbd>Enter</kbd> | Keep the diff open |
+| <kbd>U</kbd> | Undo the open row |
+| <kbd>R</kbd> | Restore to the open row |
+
+Good to know:
+
+- Undo of an older entry gives back only the files no later entry changed, and says how many it left alone. When a later entry moved the branch, undo that one first.
+- While a turn runs in the environment, undo waits for it to end.
+- Undo never pushes. If a remote already has the commits, your local branch goes back and the remote keeps them.
+- What was staged is no longer staged.
+- Files git ignores and files over 1 MB are left alone.
+
+The phone shows the same history. See [History on the phone](/docs/phone-remote#history).
+
+### Rewind a session
+
+Going back to before a message in a session uses the same checkpoints, for every agent. It puts back every file that session's turns changed since. An agent that can't go back inside a session gets the message in a new session, which starts without the earlier messages. The old one stays as it is.
+
+## Undo from the terminal
+
+`arakun vcs` does the same for the environment you run it in. It works for you and for an agent, and needs no window.
+
+```sh
+arakun vcs log                       # the history, newest first
+arakun vcs show 12                   # one entry and the files it changed
+arakun vcs diff 12                   # what entry 12 changed
+arakun vcs undo                      # take back the newest entry
+arakun vcs undo 12                   # take back entry 12
+arakun vcs restore 12 src/main.rs    # one file as it was after entry 12
+arakun vcs checkpoint before the migration
+arakun vcs checkpoints               # the checkpoints kept
+arakun vcs restore --checkpoint 40   # the files as checkpoint 40 has them
+```
+
+An agent can run `arakun vcs undo` during its own turn to go back to where that turn started. `--env <name>` reaches another environment of the repository, and most commands print JSON with `--json`. `arakun vcs help` lists them all.
+
+## What a checkpoint holds
+
+A checkpoint holds every file git does not ignore, committed or not, except files over 1 MB. Making one changes nothing in your files, your index or your branches.
+
+- It is a commit under `refs/arakun/checkpoints/` in the repository's `.git` folder. Git doesn't push it or list it as a branch.
+- It is deleted after 14 days. An environment keeps at most 300, and removing the environment deletes them.
+- It stays on the computer or [server](/docs/server) the agent runs on.
+
+<Callout type="warn">
+A secret in a file that git doesn't ignore is in the checkpoint too.
+</Callout>
+
+Settings › General › **Checkpoints** turns them off. Then nothing new is added to the history.
+
+The **Checkpoints** of a [cloud environment](/docs/server#cloud-environments) are something else: copies of its files that you name and keep.
+
+## See who wrote each line
+
+When a commit is made in an environment, Arakun records who wrote each line it adds: which agent's session, or you.
+
+In the header of a file tab or of a changed file's diff, press the button with a person. A bar shows beside each line: the accent color for an agent, gray for a person, and none where nothing is recorded. Hover a bar for the agent, its model and the commit. Click it to open that agent's session.
+
+```sh
+arakun vcs blame src/main.rs         # who wrote each line of a file
+arakun vcs stats                     # the last commit: lines by agent, by you, not recorded
+arakun vcs stats main..HEAD          # the same for the commits of a branch
+```
+
+- Arakun doesn't see who types between turns. Lines changed then count as yours, also when a program you started wrote them.
+- The lines keep their writers through an amend, rebase, squash or cherry-pick.
+- Not recorded: commits made while Arakun was not running, commits from a pull or a merge, and lines written while two turns ran at once in one environment.
+
+### Share authorship
+
+The record is a git note under `refs/notes/ai`, in the [Git AI Standard](https://github.com/git-ai-project/git-ai/blob/main/specs/git_ai_standard_v3.0.0.md) format. It names the agent, its model, the session's id, and your git name and email. It holds no messages.
+
+It stays in the repository on your computer until you turn on Settings › Project › **Share authorship**, or run `arakun vcs share on`. Then a push from Arakun sends the notes to the same remote, and a fetch or pull from Arakun brings in the remote's. `git push` in a terminal sends none.
+
+<Callout type="info">
+Everyone who can read the repository can read shared notes. `arakun vcs share off` stops sharing, but notes already sent stay on the remote.
+</Callout>
+
+## See conflicts before you merge
+
+Arakun says which files of an environment would conflict with its base branch and with each other environment of the repository. Nothing is merged for it, and work that is not committed counts.
+
+An environment's row in the sidebar says "2 conflicts" or "behind its base". Click that to open the **Conflicts** section of the Changes tab, which lists each side with its files.
+
+```sh
+arakun vcs conflicts                 # this environment against its base and the others
+arakun vcs conflicts --env fix-login # another environment
+```
+
+The base is the remote's default branch, such as `origin/main`, or the local one without a remote. This needs Git 2.38 or newer.
+
+### Sync with the base
+
+**Sync**, on the base's row, brings the branch onto its base while the base is ahead. It uses the base as git has it now and doesn't fetch. Changes that are not committed are set aside and put back.
+
+A sync that would conflict changes nothing and names the files. **Start and resolve** then leaves the conflict in the files and asks a session of the environment to resolve it. Commit your own changes first.
+
+```sh
+arakun vcs sync                      # a rebase onto the base branch
+arakun vcs sync --merge              # the same as a merge commit
+arakun vcs sync --start              # also when it conflicts
+```
+
+### Land other branches
+
+**Land** merges another environment's branch into this one with a merge commit. The button shows on that environment's row when the session in front [leads a swarm](/docs/swarms). When the project has a [check](/docs/run-the-project-check), the note afterwards offers **Run check**.
+
+```sh
+arakun vcs land docs-pass fix-login  # merge these environments' branches into this one
+```
+
+It takes the branches without conflicts first, stops at the first conflict and leaves that merge in the files. Only committed work is landed, so commit your own changes first.
+
+A sync and a landing are each one entry of the history, so **Undo** takes them back, also while a conflict is open.

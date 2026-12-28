@@ -13,7 +13,9 @@ Settings › Appearance › Tabs and sessions sets where sessions and tabs show.
 | **Classic** | Every open tab in one row, and the sidebar with projects and worktrees. |
 | **Everything** | The tree and every open tab. |
 
-After a preset, each option can change: where sessions live, what the title bar shows, how a state looks (icon, dot or word), grouping by project, how sessions sort, projects with nothing running, long titles and the sidebar width.
+After a preset, each option can change: where sessions live, what the title bar shows, how a state looks (icon, dot or word), grouping by project, how sessions sort, projects with nothing running, long titles, environment names between tabs and the sidebar width.
+
+**Environment names between tabs**, on by default, says which environment each group of tabs in the title bar works in. Turn it off to give the tab titles more room.
 
 <Callout type="info">
 A state file from before this setting opens on Classic, so your window doesn't change after an update. Pick Focused to switch.
@@ -41,7 +43,7 @@ With the keys on a session (<kbd>Alt+1…9</kbd>, then the arrows), <kbd>Space</
 
 - A permission or a question with choices lists them by number. Click one, or type its number and press <kbd>Enter</kbd>.
 - With nothing waiting, what you type goes to the session as a reply.
-- A plan to approve, several questions at once and a secret are answered in the session. The quick view shows what is asked, and has no box for a secret.
+- A plan to approve, use of the [keychain](/docs/keychain), several questions at once and a secret are answered in the session. The quick view shows what is asked, and has no box for a secret.
 - An empty <kbd>Enter</kbd> opens the session, <kbd>Up</kbd> and <kbd>Down</kbd> show the session above or below, and <kbd>Esc</kbd> closes the quick view.
 
 ### Sessions an agent starts
@@ -49,6 +51,8 @@ With the keys on a session (<kbd>Alt+1…9</kbd>, then the arrows), <kbd>Space</
 A session an agent starts with `arakun agent start` or `arakun agent new` from its shell remembers the session it was started from, its opener. The opener watches it, so the sidebar folds it under the opener's row instead of giving it a row of its own. The row ends with how many sessions it started and a chevron that shows them. Reach the chevron with <kbd>Tab</kbd>, and open it with <kbd>Enter</kbd> or <kbd>Space</kbd>. While they work, the opener's row shows as working.
 
 These sessions stay out of Needs you, the Inbox and desktop notifications. A question one of them asks waits on its openers while every opener up the line is working, for 3 minutes at most. After that, or once an opener finished its turn, waits on you, failed or was archived, the question goes up: the opener's row moves to Needs you and says "1 needs you", and the desktop notification goes out. A session whose opener was deleted is listed like any other.
+
+A session can also [lead a swarm](/docs/swarms) of such sessions.
 
 Settings › Appearance › Tabs and sessions › Sessions an agent starts picks **Under its session** (the default) or **With the rest**.
 
@@ -86,6 +90,19 @@ Point at a session that is not working and the end of its row gives way to an ar
 
 Archived sessions stay out of the list. The archived toggle shows them. To have Arakun delete old ones, see [Remove archived sessions](/docs/projects-and-worktrees#remove-archived-sessions).
 
+## Group projects in profiles
+
+Profiles group your projects by client, team or topic. To turn them on, pick the **Profiles** layout under **Look** in [Arrange sidebar](/docs/customize#arrange-the-sidebar). Or right-click the projects, choose **Options for this list** and turn on **Group in profiles**.
+
+- **All projects** lists each profile with what needs you, its number of sessions and its projects' icons. Click a profile to open it in place, and a project in it to see its sessions. One profile is open at a time.
+- The row of icons at the bottom shows a single profile, with its own Needs you above its projects. A dot marks a profile where something runs or needs you.
+- **+** makes a profile: give it a name and pick its projects.
+- **Suggest profiles…** in All projects groups the projects that are in none by GitHub owner, or by folder. You correct the groups before they are made.
+- To move a project, drag it to a profile, its icon or the **+**. Or right-click it and pick **Move to profile…**. In the palette, type a sentence such as `move maps to harbor`.
+- Right-click a profile to add projects, edit it or remove it.
+
+A project is in one profile at most. Those in none are under **Other projects**, and removing a profile keeps its projects. Profiles are kept in `profiles.json`, next to the state file. Each profile can have [a sidebar of its own](/docs/customize#a-sidebar-per-profile).
+
 ## Pin sessions to the title bar
 
 With sessions in the sidebar, the title bar holds the sessions pinned to it, from any project, plus the tab on screen and pages, files and views.
@@ -107,7 +124,7 @@ With Focused, the **Needs you** list sits above the projects in the sidebar. It 
 - While the pointer is over the sidebar, no row moves. The order catches up once the pointer leaves.
 - The **×** on a row under the pointer dismisses it until Arakun quits. A session goes back to its project and returns when its state or last activity changes. A review request stays away while it is still asked of you. A failed branch returns when a newer run fails. Dismissing the row that counts review requests dismisses the ones it counts.
 
-With Classic, the **Active** list at the top of the sidebar shows the sessions of every project that need you, because they wait for an answer or failed, then the ones that run. A click opens the session in its project. Move or remove either list from Customize › Sidebar.
+With Classic, the **Active** list at the top of the sidebar shows the sessions of every project that need you, because they wait for an answer or failed, then the ones that run. A click opens the session in its project. Move or remove either list with [Arrange sidebar](/docs/customize#arrange-the-sidebar).
 
 An environment needs you when:
 
