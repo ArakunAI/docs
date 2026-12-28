@@ -1,0 +1,149 @@
+# Arakun docs
+
+The documentation of [Arakun](https://github.com/ArakunAI/arakun), at
+[arakun.ai/docs](https://arakun.ai/docs). It is built with
+[Fumadocs](https://fumadocs.dev) on TanStack Start, and runs as a Cloudflare Worker.
+
+## Run it
+
+You need Node 24.22 or newer and pnpm. `corepack enable` picks up the right pnpm.
+
+```sh
+pnpm install
+pnpm dev          # http://localhost:3000/docs
+```
+
+| Command                  | What it does                                      |
+| ------------------------ | ------------------------------------------------- |
+| `pnpm dev`               | The site with live reload, in the Workers runtime |
+| `pnpm typecheck`         | Makes the Worker's types, then runs TypeScript    |
+| `pnpm check`             | Lint and format. `pnpm fix` fixes most findings   |
+| `pnpm test`              | Unit tests, and the checks on every page          |
+| `pnpm build`             | The production build                              |
+| `pnpm smoke`             | Loads every page and file from the last build     |
+| `pnpm exec vite preview` | Runs the last build on your machine               |
+
+## Where things are
+
+| Path                  | What it holds                                                     |
+| --------------------- | ----------------------------------------------------------------- |
+| `content/docs/`       | The pages, and `meta.json` with the sidebar                       |
+| `public/docs/images/` | The images                                                        |
+| `src/facts.ts`        | The version, install URLs and other facts pages share             |
+| `src/routes/`         | The pages, search, `llms.txt`, `llms-full.txt` and the sitemap    |
+| `src/components/`     | What a page can show, the 404 and the "Did this page help?" block |
+| `src/styles.css`      | The brand's colors and fonts, under Fumadocs' names               |
+| `vite/content.ts`     | Turns pages into Markdown for agents, and checks them             |
+| `vite/og.ts`          | Draws the link preview cards                                      |
+
+## Write a page
+
+1. Add `content/docs/<slug>.mdx`. It will be at `/docs/<slug>`.
+
+   ```mdx
+   ---
+   title: Read a terminal
+   description: One or two sentences. Search results and link previews show them.
+   ---
+   ```
+
+   `sidebarTitle` is optional: a shorter name for the sidebar.
+2. Add the slug to its group in `content/docs/meta.json`. A group starts with
+   `---[Icon]Name---`. The icons are listed in `src/lib/source.tsx`.
+3. Link to other pages as `/docs/<slug>` or `/docs/<slug>#<heading>`. Link to the website
+   with its full URL, such as `https://arakun.ai/changelog`.
+4. Write a fact as `{{version}}`, `{{installUrl}}`, `{{installServerUrl}}` or
+   `{{privacyEmail}}`. Not in the frontmatter: write it out there.
+
+The build stops on a page that is not in the sidebar, a link to a page or heading that
+does not exist, an unknown fact or component, and a screenshot with a file missing.
+
+Don't rename a slug or a heading without a reason: the app, the website and other sites
+link to them.
+
+### Components
+
+These need no import. Leave a blank line around Markdown inside a component.
+
+| Component                                                      | Use it for                                                                               |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `<Callout type="info">`                                        | A note. Also `idea` (a tip), `warn`, `error` (danger) and `success`. `title` is optional |
+| `<Steps>` with `<Step>`                                        | Steps in order. Start each step with its name in bold, on its own line                   |
+| `<Tabs items={['Linux', 'macOS']}>` with `<Tab value="Linux">` | The same thing for different systems                                                     |
+| `<Cards>` with `<Card title="…" href="/docs/…">`               | Links to other pages. `icon={<Brain />}` needs an import from `lucide-react`             |
+| `<Accordions>` with `<Accordion title="…">`                    | Details few readers need                                                                 |
+| `<Screenshot name="app" alt="…" />`                            | A screenshot of the app, in both themes                                                  |
+| `<kbd>`                                                        | A key                                                                                    |
+
+Code blocks next to each other become tabs when each has a `tab`:
+
+````md
+```sh tab="macOS and Linux"
+curl -fsSL {{installUrl}} | sh
+```
+
+```powershell tab="Windows"
+irm {{installUrl}}.ps1 | iex
+```
+````
+
+A screenshot is six files in `public/docs/images/`: `<name>-dark.webp` and
+`<name>-light.webp` at 2876 × 1798, and copies of both that end in `-1440.webp` and
+`-720.webp`, that many pixels wide.
+
+To add a component, put it in `src/components/mdx.tsx` and give it a Markdown form in
+`vite/content.ts`.
+
+## After an app release
+
+The docs describe one release, the `version` in `src/facts.ts`. After a release, a person
+runs the `docs-sync` skill (`.claude/skills/docs-sync/SKILL.md`) with a coding agent, or
+follows its steps by hand. It finds what changed in the app, updates the pages, then the
+version.
+
+## For machines
+
+- `/docs/llms.txt` lists the pages, and `/docs/llms-full.txt` has all of them. Arakun's
+  support system parses both, so their format must stay the same.
+- `/docs/<slug>.md` is a page as Markdown. A request for `/docs/<slug>` with
+  `Accept: text/markdown` gets the same.
+- `/docs/sitemap.xml` has every page.
+
+## How it is served
+
+The website is another Worker, `arakun-website`. It has arakun.ai as its domain. This one,
+`arakun-docs`, has the route `arakun.ai/docs*`, and a route wins over a domain. So this
+Worker gets `/docs` and everything under it, and nothing else.
+
+That is why every file must be under `/docs` too. An asset is found by its full path, so
+the files are in a `docs/` folder: the build's in `docs/assets/` (`vite.config.ts`), and
+ours in `public/docs/`. `pnpm smoke` fails when a page names a file that is anywhere else.
+
+The two Workers share the visitor's browser storage. The theme (`theme`) and the answer to
+the cookie banner (`analytics-consent`) come from the website. PostHog loads only when that
+answer is yes. There is no banner here.
+
+### Deploy
+
+CI checks every pull request. A push to `main` deploys when the repository variable
+`DEPLOY_ENABLED` is `true`. Without it, the deploy job is skipped. It runs in the GitHub
+environment `production` and needs:
+
+- the secret `CLOUDFLARE_API_TOKEN`, which can edit Workers and the routes of arakun.ai,
+- the variable `CLOUDFLARE_ACCOUNT_ID`.
+
+By hand, `pnpm run deploy` builds and deploys. `pnpm exec cf deploy --prebuilt --dry-run`
+checks the last build and uploads nothing.
+
+### Roll back
+
+- **One bad release:** deploy an earlier commit, or pick the earlier version of
+  `arakun-docs` in the Cloudflare dashboard.
+- **Everything:** delete the route `arakun.ai/docs*` from the zone arakun.ai, and set
+  `DEPLOY_ENABLED` to `false` so the next push does not add it again. The website's Worker
+  then answers `/docs`, which works for as long as it still has its own copy of the docs.
+
+## License
+
+[AGPL-3.0](LICENSE). See [NOTICE](NOTICE) for the software it includes, and
+[CONTRIBUTING.md](CONTRIBUTING.md) to help.
