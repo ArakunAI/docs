@@ -45,14 +45,20 @@
   --color-fd-accent: #1f1f1f;
   --color-fd-accent-foreground: #f2f2f2;
   --color-fd-ring: #ffb547;
+  --color-fd-info: #86a6f2;
+  --color-fd-idea: #ffb547;
+  --color-fd-warning: #d29922;
+  --color-fd-error: #f85149;
+  --color-fd-success: #3fb950;
 }
 
+/* Static: callouts build these names at run time, so Tailwind sees no use of them. */
 @theme static {
-  --color-fd-info: light-dark(#3b5fc0, #86a6f2);
-  --color-fd-idea: light-dark(#995c00, #ffb547);
-  --color-fd-warning: light-dark(#9a6700, #d29922);
-  --color-fd-error: light-dark(#cf222e, #f85149);
-  --color-fd-success: light-dark(#1a7f37, #3fb950);
+  --color-fd-info: #3b5fc0;
+  --color-fd-idea: #995c00;
+  --color-fd-warning: #9a6700;
+  --color-fd-error: #cf222e;
+  --color-fd-success: #1a7f37;
 }
 
 :root {
