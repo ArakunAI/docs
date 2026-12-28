@@ -1,0 +1,31 @@
+---
+title: Leave a review draft
+description: Let an agent review a pull request and save its review as a draft in Arakun's GitHub tab. Nothing is posted until you post it.
+---
+
+An agent can review a pull request for you and leave a draft. The draft sends nothing. You post it, edit it or discard it in the GitHub tab.
+
+```sh
+arakun github draft o/r#12 --verdict approve --head <sha> \
+  --body-file - --agent Claude < review.md
+```
+
+- `--verdict` (approve | request-changes | comment, required): What the review says.
+
+- `--body-file` (file | -, required): The review's text: a file, or `-` for stdin.
+
+- `--head` (sha): The commit the agent read. An approval needs it.
+
+- `--agent` (name): Who wrote it.
+
+Drafts are kept in `github/drafts/`, next to Arakun's state file.
+
+When the GitHub tab reads a pull request that was merged or closed, it removes that pull request's draft once the draft has not changed for 14 days. When Arakun starts, it removes any draft that has not changed for 90 days. A draft of an open pull request, or one changed recently, stays.
+
+## Safety
+
+<Callout type="success" title="Nothing goes out without you">
+Posting a draft asks a second time. An approval goes out only for the commit the agent read. After new commits, the draft can only be posted as a comment.
+
+When an agent passes a file outside its workspace, or runs the command on one line with other commands, Arakun asks you first.
+</Callout>

@@ -1,0 +1,104 @@
+---
+title: Arakun docs
+sidebarTitle: Overview
+description: The native app for Claude Code. No Electron. Each agent works on its own git worktree, and you review what it did before it ships.
+---
+
+Claude Code, Codex, Grok Build, Devin and other coding agents side by side in one native window. Each task gets its own git worktree, and you read what changed before it ships.
+
+```sh tab="macOS and Linux"
+curl -fsSL {{installUrl}} | sh
+```
+
+```powershell tab="Windows"
+irm {{installUrl}}.ps1 | iex
+```
+
+These docs are for v{{version}}. See what changed in the [changelog](https://arakun.ai/changelog).
+
+<Screenshot name="app" alt="The Arakun window: projects on the left, an agent session in the middle, its changes on the right." />
+
+## Get started
+
+<Cards>
+  <Card title="Install Arakun" href="/docs/install">
+    One line in a terminal, on macOS, Linux or Windows.
+  </Card>
+  <Card title="Start a session" href="/docs/start-a-session">
+    Add a project, pick an agent and write the task.
+  </Card>
+  <Card title="Review the work" href="/docs/review-the-work">
+    Read each turn's diff, then commit and open a pull request.
+  </Card>
+  <Card title="Work with pull requests" href="/docs/github">
+    The queue, the checks, and handing fixes back to an agent.
+  </Card>
+</Cards>
+
+## Agents
+
+<Cards>
+  <Card title="Claude Code" href="/docs/claude-code">
+    Runs through the ACP adapter. No claude CLI needed.
+  </Card>
+  <Card title="Codex" href="/docs/codex">
+    With your ChatGPT plan or an API key.
+  </Card>
+  <Card title="Droid" href="/docs/droid">
+    Factory's droid CLI, with your Factory plan's limits.
+  </Card>
+  <Card title="OpenCode" href="/docs/opencode">
+    The opencode CLI, with OpenCode Go or another provider.
+  </Card>
+  <Card title="Devin" href="/docs/devin">
+    Cognition's devin CLI, with your plan's quota.
+  </Card>
+  <Card title="Grok Build" href="/docs/cursor">
+    The grok CLI from xAI, formerly Cursor, with an account or an xAI key.
+  </Card>
+  <Card title="Antigravity" href="/docs/antigravity">
+    Google's agy CLI, signed in with Google or a Gemini key.
+  </Card>
+  <Card title="Workers AI" href="/docs/workers-ai">
+    Cloudflare's models, with nothing to install.
+  </Card>
+  <Card title="ACP registry" href="/docs/acp-registry-agents">
+    Gemini CLI, GitHub Copilot, Qwen Code and other npx agents.
+  </Card>
+</Cards>
+
+## The arakun command
+
+<Cards>
+  <Card title="How the command works" href="/docs/the-arakun-command">
+    What an agent can do with the window it runs in.
+  </Card>
+  <Card title="Open pages and files" href="/docs/open-pages-and-files">
+    Show a dev server or a file beside the chat.
+  </Card>
+  <Card title="Read a terminal" href="/docs/read-a-terminal">
+    Start a server, wait until it is up, read its errors.
+  </Card>
+  <Card title="Run the project check" href="/docs/run-the-project-check">
+    One command after each turn that edits files.
+  </Card>
+</Cards>
+
+## Away from the desk
+
+<Cards>
+  <Card title="Dynamic island" href="/docs/dynamic-island">
+    See which agent needs you without switching windows.
+  </Card>
+  <Card title="Phone remote" href="/docs/phone-remote">
+    Answer an agent from your phone.
+  </Card>
+  <Card title="Headless agents" href="/docs/headless-agents">
+    Agents that run in a sandbox with no window.
+  </Card>
+  <Card title="Server" href="/docs/server">
+    Run agents on another machine and drive them from here.
+  </Card>
+</Cards>
+
+Something wrong or missing here? [Open an issue on GitHub](https://github.com/ArakunAI/arakun/issues).
