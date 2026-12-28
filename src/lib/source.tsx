@@ -2,7 +2,16 @@ import { loader } from 'fumadocs-core/source'
 import { pageSchema } from 'fumadocs-core/source/schema'
 import { defineDocs } from 'fumadocs-mdx/macro'
 import type { LucideIcon } from 'lucide-react'
-import { Bot, Compass, LayoutPanelLeft, Palette, Radar, Rocket, Terminal } from 'lucide-react'
+import {
+  Bot,
+  Compass,
+  History,
+  LayoutPanelLeft,
+  Palette,
+  Radar,
+  Rocket,
+  Terminal,
+} from 'lucide-react'
 import { z } from 'zod'
 import { site } from '#/facts'
 
@@ -13,6 +22,7 @@ import { site } from '#/facts'
 const icons: Record<string, LucideIcon> = {
   Bot,
   Compass,
+  History,
   LayoutPanelLeft,
   Palette,
   Radar,

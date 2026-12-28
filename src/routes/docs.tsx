@@ -4,6 +4,7 @@ import { useFumadocsLoader } from 'fumadocs-core/source/client'
 import { DocsLayout } from 'fumadocs-ui/layouts/notebook'
 import type { LinkItemType } from 'fumadocs-ui/layouts/shared'
 import { site } from '#/facts'
+import { docPath } from '#/lib/paths'
 import { source } from '#/lib/source'
 
 const loadTree = createServerFn().handler(async () => ({
@@ -26,7 +27,7 @@ const websiteLink = (text: string, path: string): LinkItemType => ({
 
 const links: LinkItemType[] = [
   websiteLink('Features', '/features'),
-  websiteLink('Changelog', '/changelog'),
+  { text: 'Changelog', url: docPath('changelog') },
   websiteLink('Download', '/download'),
   websiteLink('Help', '/help'),
 ]

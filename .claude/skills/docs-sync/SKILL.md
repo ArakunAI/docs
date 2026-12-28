@@ -28,9 +28,11 @@ each release and reads the result. The docs describe the release in `version`
 3. **Update each page** with the `docs-page` skill. Remove a feature that is gone, and
    leave no note about it. A new feature with no page gets a page in its group.
 4. **Screenshots:** replace one that shows something that changed.
-5. **The version:** set `version` in `src/facts.ts`. Do it last, so the docs never claim a
+5. **The changelog** shows the release by itself. Look for a new area name under "Other" at
+   `/docs/changelog?area=other`, and add it to `src/changelog/areas.ts`.
+6. **The version:** set `version` in `src/facts.ts`. Do it last, so the docs never claim a
    release they don't describe.
-6. **Check:** `pnpm check`, `pnpm test`, `pnpm build` and `pnpm smoke`.
+7. **Check:** `pnpm check`, `pnpm test`, `pnpm build` and `pnpm smoke`.
 
 The website has a version of its own, in its own repository. Don't change it from here.
 

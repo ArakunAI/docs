@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as DocsRouteImport } from './routes/docs'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
 import { Route as DocsSplatRouteImport } from './routes/docs.$'
+import { Route as DocsChangelogRouteImport } from './routes/docs.changelog'
 import { Route as DocsLlmsFullDottxtRouteImport } from './routes/docs.llms-full[.]txt'
 import { Route as DocsLlmsDottxtRouteImport } from './routes/docs.llms[.]txt'
 import { Route as DocsSitemapDotxmlRouteImport } from './routes/docs.sitemap[.]xml'
@@ -30,6 +31,11 @@ const DocsIndexRoute = DocsIndexRouteImport.update({
 const DocsSplatRoute = DocsSplatRouteImport.update({
   id: '/$',
   path: '/$',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsChangelogRoute = DocsChangelogRouteImport.update({
+  id: '/changelog',
+  path: '/changelog',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsLlmsFullDottxtRoute = DocsLlmsFullDottxtRouteImport.update({
@@ -56,6 +62,7 @@ const DocsApiSearchRoute = DocsApiSearchRouteImport.update({
 export interface FileRoutesByFullPath {
   '/docs': typeof DocsRouteWithChildren
   '/docs/$': typeof DocsSplatRoute
+  '/docs/changelog': typeof DocsChangelogRoute
   '/docs/llms-full.txt': typeof DocsLlmsFullDottxtRoute
   '/docs/llms.txt': typeof DocsLlmsDottxtRoute
   '/docs/sitemap.xml': typeof DocsSitemapDotxmlRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/docs/$': typeof DocsSplatRoute
+  '/docs/changelog': typeof DocsChangelogRoute
   '/docs/llms-full.txt': typeof DocsLlmsFullDottxtRoute
   '/docs/llms.txt': typeof DocsLlmsDottxtRoute
   '/docs/sitemap.xml': typeof DocsSitemapDotxmlRoute
@@ -74,6 +82,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/docs': typeof DocsRouteWithChildren
   '/docs/$': typeof DocsSplatRoute
+  '/docs/changelog': typeof DocsChangelogRoute
   '/docs/llms-full.txt': typeof DocsLlmsFullDottxtRoute
   '/docs/llms.txt': typeof DocsLlmsDottxtRoute
   '/docs/sitemap.xml': typeof DocsSitemapDotxmlRoute
@@ -85,6 +94,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/docs'
     | '/docs/$'
+    | '/docs/changelog'
     | '/docs/llms-full.txt'
     | '/docs/llms.txt'
     | '/docs/sitemap.xml'
@@ -93,6 +103,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/docs/$'
+    | '/docs/changelog'
     | '/docs/llms-full.txt'
     | '/docs/llms.txt'
     | '/docs/sitemap.xml'
@@ -102,6 +113,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/docs'
     | '/docs/$'
+    | '/docs/changelog'
     | '/docs/llms-full.txt'
     | '/docs/llms.txt'
     | '/docs/sitemap.xml'
@@ -134,6 +146,13 @@ declare module '@tanstack/react-router' {
       path: '/$'
       fullPath: '/docs/$'
       preLoaderRoute: typeof DocsSplatRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/changelog': {
+      id: '/docs/changelog'
+      path: '/changelog'
+      fullPath: '/docs/changelog'
+      preLoaderRoute: typeof DocsChangelogRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/llms-full.txt': {
@@ -169,6 +188,7 @@ declare module '@tanstack/react-router' {
 
 interface DocsRouteChildren {
   DocsSplatRoute: typeof DocsSplatRoute
+  DocsChangelogRoute: typeof DocsChangelogRoute
   DocsLlmsFullDottxtRoute: typeof DocsLlmsFullDottxtRoute
   DocsLlmsDottxtRoute: typeof DocsLlmsDottxtRoute
   DocsSitemapDotxmlRoute: typeof DocsSitemapDotxmlRoute
@@ -178,6 +198,7 @@ interface DocsRouteChildren {
 
 const DocsRouteChildren: DocsRouteChildren = {
   DocsSplatRoute: DocsSplatRoute,
+  DocsChangelogRoute: DocsChangelogRoute,
   DocsLlmsFullDottxtRoute: DocsLlmsFullDottxtRoute,
   DocsLlmsDottxtRoute: DocsLlmsDottxtRoute,
   DocsSitemapDotxmlRoute: DocsSitemapDotxmlRoute,
