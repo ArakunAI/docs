@@ -258,8 +258,8 @@ importers:
         specifier: ^3.1.1
         version: 3.1.1(supports-color@10.2.2)
       satori:
-        specifier: ^0.65.0
-        version: 0.65.0
+        specifier: ^0.67.1
+        version: 0.67.1
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -267,8 +267,8 @@ importers:
         specifier: ^7.0.2
         version: 7.1.2
       ultracite:
-        specifier: 8.3.2
-        version: 8.3.2(@biomejs/biome@2.6.11)(prettier@3.10.3)
+        specifier: 8.4.0
+        version: 8.4.0(@biomejs/biome@2.6.11)(prettier@3.10.3)
       vite:
         specifier: ^8.4.4
         version: 8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
@@ -2572,8 +2572,8 @@ packages:
   run-parallel@1.2.0:
     resolution: {integrity: sha512-5l4VyZR86LZ/lDxZTR6jqL8AFE2S0IFLMP26AbjsLVADxHdhB/c0GUsH+y39UfCi3dzz8OlQuPmnaJOMoDHQBA==}
 
-  satori@0.65.0:
-    resolution: {integrity: sha512-4rq0Pz8SioO1S1fuKIWhuwTbG0R9l1ea6/H9w5JhzojXaoZRwIgp6U24edPr9J6fGMB96mvjZvt3l91VYD2gig==}
+  satori@0.67.1:
+    resolution: {integrity: sha512-i3DW4mMm7dBmHpMQHVztnhrrXZ5uBJVYToOJitUHHgCM1G3MMRVCb9FMvlX2H66TrhuBTOa7ETk7aHmpCokMLQ==}
     engines: {node: '>=16'}
 
   scheduler@0.28.0:
@@ -2706,15 +2706,15 @@ packages:
   ufo@1.6.4:
     resolution: {integrity: sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA==}
 
-  ultracite@8.3.2:
-    resolution: {integrity: sha512-EoCFjhVhsL+ZvfolH+4WaANWv3FKBdcCRsIBhQXdFYJgPXK5/VHrdon1ai0kFO9kqtbB0QB6SpqQUJo59xeZiw==}
+  ultracite@8.4.0:
+    resolution: {integrity: sha512-9fnQPde0UUSH4Q/iwXxpYcQOzG7nfiZMky0DY55WsxqiYO7SdKa/i3k81T1xhQ/zkPUrHEZM1MFaFK2J9cXg1g==}
     engines: {node: ^22.22.2 || >=24.15.0}
     hasBin: true
     peerDependencies:
-      '@biomejs/biome': ^2.6.7
+      '@biomejs/biome': ^2.6.11
       eslint: ^10.9.0
       oxfmt: '>=0.71.0 <1'
-      oxlint: ^1.95.0
+      oxlint: ^1.97.0
       prettier: ^3.5.3
       stylelint: ^18.0.0
     peerDependenciesMeta:
@@ -5414,7 +5414,7 @@ snapshots:
     dependencies:
       queue-microtask: 1.2.3
 
-  satori@0.65.0:
+  satori@0.67.1:
     dependencies:
       '@shuding/opentype.js': 1.4.0-beta.0
       css-background-parser: 0.1.0
@@ -5571,7 +5571,7 @@ snapshots:
 
   ufo@1.6.4: {}
 
-  ultracite@8.3.2(@biomejs/biome@2.6.11)(prettier@3.10.3):
+  ultracite@8.4.0(@biomejs/biome@2.6.11)(prettier@3.10.3):
     dependencies:
       '@clack/prompts': 1.9.0
       cli-truncate: 6.2.1
