@@ -1,0 +1,11 @@
+node_modules
+.DS_Store
+*.local
+.env
+.dev.vars*
+.tanstack
+
+# cf: the build output, the generated Worker types and local dev state.
+.cloudflare/
+# Fumadocs MDX's cache.
+.source/

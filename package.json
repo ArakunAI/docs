@@ -1,0 +1,61 @@
+{
+  "name": "arakun-docs",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "build": "cf build && workers-bundle-check",
+    "cf-typegen": "cf workers types",
+    "check": "ultracite check",
+    "deploy": "pnpm run build && cf deploy --prebuilt",
+    "dev": "cf dev --port 3000",
+    "fix": "ultracite fix",
+    "smoke": "node --test tools/smoke.test.ts",
+    "test": "node --test 'src/**/*.test.ts' 'vite/*.test.ts'",
+    "typecheck": "pnpm cf-typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "fumadocs-core": "17.0.3",
+    "fumadocs-mdx": "16.1.6",
+    "fumadocs-ui": "17.0.3",
+    "lucide-react": "^1.92.0",
+    "posthog-js": "^1.462.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "@fontsource/geist": "^5.3.1",
+    "@fontsource/geist-mono": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "@rivi-software/workers-bundle-check": "^1.0.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/mdast": "^4.0.4",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "cf": "^1.1.0",
+    "remark": "^15.0.1",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-mdx": "^3.1.1",
+    "satori": "^0.65.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "ultracite": "8.3.2",
+    "vite": "^8.4.4",
+    "yaml": "^2.9.1"
+  },
+  "packageManager": "pnpm@12.15.0"
+}

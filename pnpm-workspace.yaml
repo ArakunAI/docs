@@ -1,0 +1,12 @@
+allowBuilds:
+  # posthog-js depends on it; its install script only prints a funding message.
+  core-js: false
+  esbuild: true
+  lightningcss: true
+  sharp: true
+  workerd: true
+# A hijacked release is usually found within days, so nothing younger than a week is
+# installed.
+minimumReleaseAge: 10080
+packages:
+  - .

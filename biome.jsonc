@@ -1,0 +1,79 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["ultracite/biome/core", "ultracite/biome/react", "ultracite/biome/tanstack"],
+  "files": {
+    // The SVGs are artwork, served and used as they are.
+    "includes": ["!**/*.svg"]
+  },
+  // The website's style, so code moves between the two without a rewrite.
+  "formatter": {
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "jsxQuoteStyle": "double",
+      "semicolons": "asNeeded"
+    }
+  },
+  "css": {
+    "formatter": {
+      "lineWidth": 100,
+      "quoteStyle": "single"
+    }
+  },
+  "json": {
+    "formatter": {
+      "lineWidth": 100
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "bracketSpacing": false
+    }
+  },
+  "linter": {
+    "rules": {
+      "performance": {
+        // The handlers go to DOM elements, where a new function each render
+        // costs nothing. useCallback around each one would only add noise.
+        "noJsxPropsBind": "off"
+      },
+      "style": {
+        // Components live in PascalCase files, the React habit.
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "requireAscii": true,
+            "filenameCases": ["kebab-case", "PascalCase"]
+          }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      // An assertion runs once and reads best next to its pattern.
+      "includes": ["**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "performance": {
+            "useTopLevelRegex": "off"
+          }
+        }
+      }
+    },
+    {
+      // TanStack Router reads the route from the file name, such as
+      // docs.llms[.]txt.ts for /docs/llms.txt.
+      "includes": ["src/routes/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": "off"
+          }
+        }
+      }
+    }
+  ]
+}
