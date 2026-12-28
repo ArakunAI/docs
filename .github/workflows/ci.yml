@@ -1,0 +1,103 @@
+name: CI
+
+# Checks every pull request and every push to main, the way a deploy would, without
+# uploading anything. A push to main then deploys, but only when the repository variable
+# DEPLOY_ENABLED is 'true' (see "Deploy" in README.md).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+# cf sends anonymous usage data unless told not to.
+env:
+  CF_SEND_TELEMETRY: "false"
+
+# A new push to a pull request cancels its old run. Every commit on main keeps its own.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Check and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Reads the version from packageManager in package.json.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm build
+      # Loads every page and every file it names from the built Worker.
+      - run: pnpm smoke
+
+      # Needs no account or token.
+      - run: pnpm exec cf deploy --prebuilt --dry-run
+
+      # The build writes the route tree. A stale copy hides type errors.
+      - name: Route tree is up to date
+        run: |
+          if ! git diff --exit-code -- src/routeTree.gen.ts; then
+            echo "::error::src/routeTree.gen.ts is out of date. Run 'pnpm build' and commit it."
+            exit 1
+          fi
+
+  deploy:
+    name: Deploy to arakun.ai/docs
+    needs: build
+    if: >-
+      vars.DEPLOY_ENABLED == 'true' &&
+      github.event_name != 'pull_request' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    environment:
+      name: production
+      url: https://arakun.ai/docs
+    # One deploy at a time, never cancelled halfway.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      # Two pushes can build at the same time. Always deploying what main holds now means an
+      # older commit that arrives last can't put the old site back.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # No cache: the job with the deploy token takes nothing another run wrote.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec cf deploy --prebuilt --message "$(git rev-parse HEAD)"
