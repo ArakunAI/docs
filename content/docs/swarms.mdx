@@ -1,0 +1,84 @@
+---
+title: Lead a swarm
+description: "Let one session split a goal into parts, start a worker session for each and put the results together, while you follow and answer them from one place."
+sidebarTitle: Swarms
+---
+
+A session can lead a swarm. As its captain, it splits its goal into parts and starts a worker session for each. The workers report back to it when they finish.
+
+## Start a swarm
+
+1. In the composer, open the menu with the model, the focus and the permissions.
+2. Turn on **Lead a swarm**.
+3. Write the goal and send it.
+
+The composer's chip shows a helm and "Swarm" while it is on. **Lead a swarm** in the palette does the same for the session in front, also one that already runs. Before the first prompt, the switch counts only for the session the composer starts next.
+
+From a terminal:
+
+```sh
+arakun agent start --captain "Move every form to the new validation"
+```
+
+**Stop leading the swarm** in the palette, or the same switch, tells the session to start no more workers. The ones it started stay its workers.
+
+<Callout type="info">
+A session on a [server](/docs/server) can't lead a swarm yet, so the switch is not there. The phone starts no swarm either, but it [follows them](/docs/phone-remote#swarms).
+</Callout>
+
+## Follow the workers
+
+The captain's [Session tab](/docs/review-the-work#follow-the-task-in-the-session-tab) lists its swarm under **Swarm**. The workers that need you come first, then the ones that work, failed or wait in line. The finished ones fold into one line. A row says what the worker does, asks or ended with. Click it to open the worker's session.
+
+- **A worker that asks for permission** shows the command under its row, with **Deny** and **Allow**.
+- **A plan, a secret file or a question** gets **Open to answer**.
+- **Waiting on the captain** means the captain may still answer the worker itself.
+
+In the captain's transcript, the workers a turn started show as one card, such as "Started 6 workers", with a line for each. A worker's report shows as a card too, such as "Billing routes reported" or "Billing routes failed". **Show more** opens the whole message, and its heading opens the worker.
+
+The line above the input names the workers that work or ask. A worker's own session has a bar on top, "Worker of" and the captain's title, which opens the captain. In the sidebar, a captain's row carries a helm.
+
+## Stop a swarm
+
+**Stop all**, at the end of the **Swarm** heading, stops the queued starts, then the workers, then the captain.
+
+A session you stop is not woken by its workers. Their reports wait in its queue, and the section says how many, such as "2 reports wait". Resume the queue or write to the session to let them in.
+
+## How many workers run
+
+At most 4 workers of a swarm work or wait on an answer at once. The workers that its workers start count too. A start past that waits in line, and goes when a worker's turn ends, fails or is stopped, or the worker is removed.
+
+A swarm lists 24 workers at most. A start past that is refused until you archive finished workers.
+
+Settings › General › Agents sets both:
+
+| Setting | Choices |
+| --- | --- |
+| **Workers at once** | 2, 4, 8 or 16 |
+| **Workers in a swarm** | 12, 24, 48 or 96 |
+
+They are kept in `settings.json` as `general.swarm_at_once` and `general.swarm_in_all`. The line does not survive a restart of Arakun.
+
+### Starts that wait
+
+From a terminal, a start that waits prints `queued`, a ticket such as `q3` and the reason, instead of an id. `arakun agent status`, `wait` and `stop` take the ticket like an id. `stop` takes the start out of the line.
+
+A start with `--after` gets a ticket too. So does a Claude Code worker while Claude's 5-hour limit is at 90% or more. It goes once the limit is under 85%. A follow-up with `arakun agent send` never waits.
+
+## What workers may do
+
+A worker is never less careful than its captain.
+
+- A Claude Code worker of a Claude Code captain starts at the captain's permission level, unless its command names one with `--mode`.
+- While the captain asks before it acts, `--mode bypassPermissions` is refused for its workers, and OpenCode and Workers AI workers ask too.
+- A captain that never asks can start workers that never ask.
+
+### In a sandboxed project
+
+With **Sandbox agents** on in Settings › Project, a captain can start workers, and reach only its own. They run in the same project, sandboxed too, and not on Workers AI. A worker in a worktree of its own starts without the project's setup script, since that would run outside the sandbox, so it installs what it needs itself.
+
+You answer what these workers ask, under their rows in the **Swarm** section. A sandboxed captain can't approve or deny for them.
+
+## Bring the work together
+
+With `--worktree`, each worker has a branch of its own. See which ones would [conflict](/docs/history-and-undo#see-conflicts-before-you-merge), and [land](/docs/history-and-undo#land-other-branches) them in the captain's branch.

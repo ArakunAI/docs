@@ -4,7 +4,7 @@
  */
 export const facts = {
   /** The Arakun release these docs describe. Change it with the docs-sync skill. */
-  version: '0.50.0',
+  version: '0.51.0',
   installUrl: 'https://arakun.ai/install',
   /** arakun-server alone, for Linux machines with no display. */
   installServerUrl: 'https://arakun.ai/install-server',

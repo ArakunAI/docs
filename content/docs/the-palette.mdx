@@ -1,11 +1,11 @@
 ---
 title: Use the palette
-description: "Search everything from one box, pin what you open most, and set reminders and to-dos from the palette."
+description: "Search everything from one box, answer waiting agents, pin what you open most, and set reminders and to-dos from the palette."
 ---
 
 Press <kbd>Ctrl+K</kbd> or <kbd>Ctrl+P</kbd>. One search covers the sessions of every project, GitHub, runs, files and symbols, views, commands, settings and memory.
 
-<Screenshot name="palette" alt="The palette over the window: the last session, the prefixes to type and the filters." />
+<Screenshot name="palette" alt="The palette over the window: the last session and the prefixes to type." />
 
 ## Narrow the search
 
@@ -25,17 +25,30 @@ With nothing typed, the end of the palette lists these prefixes and the sentence
 
 Every command of the macOS menu bar is in the palette too, so Linux and Windows reach the same ones.
 
+## Answer agents
+
+With nothing typed, the palette shows what waits on you first: each request of an agent, one at a time, with what it wants to run or change.
+
+- Click an answer to give it. With the keyboard, the first <kbd>Enter</kbd> picks an answer, <kbd>Tab</kbd> picks another, and a second <kbd>Enter</kbd> gives it.
+- <kbd>→</kbd> goes to the next request.
+
+Under the requests is the session on screen, with its progress, **See changes**, **Terminal** and **Stop**. With the [Profiles](/docs/arrange-sessions-and-tabs#group-projects-in-profiles) layout, your profiles are there too: <kbd>←</kbd> and <kbd>→</kbd> show each one in the sidebar, and <kbd>Enter</kbd> stays on it.
+
 ## Move through rows
 
 - <kbd>→</kbd> opens a row's actions or goes into it, such as a project, a person or Branches. <kbd>←</kbd> goes back.
 - <kbd>Space</kbd>, after the arrows, marks rows for the bar at the bottom.
 - <kbd>Ctrl+Enter</kbd> asks an agent.
+- The selected result opens in place with its details, such as a file's code.
+- On **Color scheme** and **Sidebar width**, <kbd>←</kbd> and <kbd>→</kbd> change it right there. <kbd>Enter</kbd> keeps the change and <kbd>Esc</kbd> puts it back.
+
+One wrong, missing or swapped letter in a word still finds the row.
 
 ## Pin what you open most
 
 <kbd>Alt+P</kbd> on a row pins it to the top of the palette and the sidebar, or unpins it.
 
-Pins sit in the Pinned list at the top of the sidebar, with the links, commands and files pinned in [Customize › Sidebar](/docs/customize#sidebar). Right-click a pin there to move it or unpin it.
+Pins sit in the Pinned list at the top of the sidebar, with the links, commands and files pinned with [Arrange sidebar](/docs/customize#arrange-the-sidebar). Right-click a pin there to move it or unpin it.
 
 | Keys | What they do |
 | --- | --- |
@@ -60,6 +73,8 @@ A reminder rings on the [Dynamic Island](/docs/dynamic-island). One that comes d
 
 - A question offers a short answer from Claude Haiku, through Claude Code. Nothing is sent until you press <kbd>Enter</kbd> on the offer.
 - A sentence such as `merge #64 when the checks pass and tell me` becomes an automation once you confirm it. If Arakun can't read it, it offers to have Claude read it, again only on <kbd>Enter</kbd>.
+- `move maps to harbor` moves a project to another [profile](/docs/arrange-sessions-and-tabs#group-projects-in-profiles). It shows from where to where first.
+- Any other sentence starts a session with it. <kbd>Tab</kbd> changes the model.
 
 ## Open it from any app
 

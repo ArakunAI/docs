@@ -17,7 +17,9 @@ GitHub repositories are cloned with `gh` when it is installed, so private ones u
 
 With a server connected, the picker also offers to clone the pasted repository on that server, such as **Clone owner/app on box**. The server clones with its own git and logins, and the new folder opens in its project once the server has it. See [Server](/docs/server).
 
-A project's icon is its favicon when its folder has one: `favicon.svg`, `.png` or `.ico`, or `icon.*`, in the root or a folder such as `public/`, `static/` or `app/`. Without one, it gets an 8×8 pixel-art icon, drawn from its path. Pick Edit icon… in the project's menu to pick an image of your own (PNG, SVG, ICO, JPEG, GIF or WebP, and Arakun keeps a copy), keep the pixel art over the favicon, draw it pixel by pixel, shuffle a new one, start from a classic drawing or change its color. The pixel art also shows when an image can't load.
+A project's icon is its favicon when its folder has one: `favicon.svg`, `.png` or `.ico`, or `icon.*`, in the root or a folder such as `public/`, `static/` or `app/`. Without one, it gets an 8×8 pixel-art icon, drawn from its path. Pick Edit icon… in the project's menu to change it. The dialog offers the icons and logos found in the project's files, one click each. You can also choose, paste or drop an image of your own (PNG, SVG, ICO, JPEG, GIF or WebP, and Arakun keeps a copy), keep the pixel art over the favicon, draw it pixel by pixel, shuffle a new one, start from a classic drawing or change its color. The pixel art also shows when an image can't load.
+
+To group your projects by client, team or topic, use [profiles](/docs/arrange-sessions-and-tabs#group-projects-in-profiles).
 
 To change the order of your projects, drag one to another place in the sidebar: in the Projects list, by its heading in the session tree, or by its tile when the sidebar is folded. A line shows where it lands. **Move up** and **Move down** in the project's menu do the same from the keyboard. Every list of projects shows this order, and a server's projects keep their place when the server connects again.
 
@@ -25,7 +27,7 @@ To change the order of your projects, drag one to another place in the sidebar: 
 
 A space is a folder for research, writing, planning and other work that is not code. To add one, press <kbd>Ctrl+O</kbd>, choose a folder that is not a git repository, then pick **Add as a space**.
 
-Arakun never asks git about a space, even one inside a repository. Every session runs in the folder itself, with no worktree, branch, Changes panel or pull request, and no project check is offered. Settings › Project shows only what applies to a space: the sandbox, the variables passed to agents and saved secrets.
+Arakun never asks git about a space, even one inside a repository. Every session runs in the folder itself, with no worktree, branch, Changes panel or pull request, and no project check is offered. Settings › Project shows only what applies to a space: the sandbox, the [keychain](/docs/keychain), the variables passed to agents and saved secrets.
 
 A space's sessions start with the Talk focus. See [Pick a focus](/docs/start-a-session#pick-a-focus).
 
@@ -35,7 +37,7 @@ To ask an agent something without adding a project, press <kbd>Ctrl+Shift+J</kbd
 
 The chat starts a session in Chats, a space Arakun keeps in its own data folder: `~/.local/share/arakun/chats/`, or `%LOCALAPPDATA%\arakun\chats\` on Windows. Arakun makes Chats the first time. Its sessions start with the Talk focus. If you remove Chats from the sidebar, the next New chat brings it back, with its files still there.
 
-Two tabs head the sidebar: **Work** lists your projects, and **Chats** lists your chats. New chat opens the Chats tab. To take the tabs out, use [Customize › Sidebar](/docs/customize#sidebar). Chats is then listed with your projects.
+Two tabs head the sidebar: **Work** lists your projects, and **Chats** lists your chats. New chat opens the Chats tab. To take the tabs out, use [Arrange sidebar](/docs/customize#arrange-the-sidebar). Chats is then listed with your projects.
 
 ## One session, one worktree
 
@@ -62,7 +64,7 @@ The Workspace panel has these tabs:
 
 - **Sessions:** the sessions of the environment.
 - **Explorer:** its files.
-- **Changes:** its uncommitted changes.
+- **Changes:** its uncommitted changes, its [history](/docs/history-and-undo) and its conflicts.
 - **Widgets:** the [widgets](/docs/more-tabs#widgets) you placed there.
 - **Session:** what the session on screen works on: its next step, issue, pull request, artifacts and subagents. <kbd>Ctrl+Alt+S</kbd> switches to it and back. See [Follow the task in the Session tab](/docs/review-the-work#follow-the-task-in-the-session-tab).
 
@@ -87,6 +89,8 @@ A session's own right-click menu archives just that session, without touching Gi
 To get one back, use the **N archived** row at the end of the sidebar's list, or search. Pick Restore on its right-click menu, or send it a new prompt.
 
 ### Remove archived sessions
+
+While the archived sessions show, the bin on a row removes one. **Remove all…** beside the **N archived** row removes every one listed. With some picked (<kbd>Ctrl</kbd> or <kbd>Shift</kbd>+click), it removes only those. Arakun asks first, and a server's sessions stay.
 
 Settings › Branches › Remove archived sessions after (Off, 30 days, 90 days or 1 year) removes an archived session once that long has passed since it was archived or last used, whichever is later. Its transcript, its linked note and the images pasted into it are deleted too. It is off by default, so sessions stay until you remove them.
 

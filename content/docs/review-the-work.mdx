@@ -5,7 +5,7 @@ description: "Check what an agent did in Arakun: read the diff of each turn, let
 
 ## See what each turn changed
 
-A session's transcript shows the agent's replies, diffs, tool calls and images. Per-turn diffs show what each turn changed, including changes made by shell commands. Files over 1 MB are left out of the diffs. You can resume a session at any time.
+A session's transcript shows the agent's replies, diffs, tool calls and images. Per-turn diffs show what each turn changed, including changes made by shell commands. Files over 1 MB are left out of the diffs. You can resume a session at any time, and [undo what a turn did](/docs/history-and-undo).
 
 <Screenshot name="diff" alt="A file's diff in a tab, next to the Changes list with the lines added and removed per file." />
 
@@ -13,7 +13,7 @@ The Workspace panel has these tabs:
 
 - **Sessions:** the environment's sessions.
 - **Explorer:** the environment's files.
-- **Changes:** the uncommitted changes.
+- **Changes:** the uncommitted changes, the environment's [history](/docs/history-and-undo) and its [conflicts](/docs/history-and-undo#see-conflicts-before-you-merge).
 - **Widgets:** the [widgets](/docs/more-tabs#widgets) you placed there.
 - **Session:** what the session on screen works on: its next step, issue, pull request, artifacts and subagents. It shows while a session is on screen. <kbd>Ctrl+Alt+S</kbd> switches to it and back.
 
@@ -22,6 +22,8 @@ The Changes tab lists what is staged for the next commit apart from what is not 
 On top, **Commands** lists the shell commands the session's agent ran, with the exit code and the time each took. The ones that failed come first. A command whose agent didn't say how it ended, or that it left running in the background, shows as unknown, never as passed. Click one to go to it in the session.
 
 In the Changes tab, <kbd>↓</kbd> and <kbd>↑</kbd> open the diff of the next or previous file, and <kbd>Home</kbd> and <kbd>End</kbd> the first or last. They reuse one preview tab. <kbd>Enter</kbd> keeps the diff open when the next file's opens.
+
+The button with a person, in the header of a diff or a file, shows [who wrote each line](/docs/history-and-undo#see-who-wrote-each-line).
 
 The Branches tab shows the history of the default branch, newest first, with up to three branches as colored lanes beside it. Point at a commit to see its author and agent, what it changed and its pull request.
 
@@ -34,6 +36,7 @@ A line at the top says what comes next and does it on a click: **Open a pull req
 - **Issue** shows the session's Linear or GitHub issue with its title and state. It is the issue the session was started from, one you pick with **Link issue**, or a Linear key in the branch name (`ara-412-…`) for a team your Linear account has. **Link issue** searches Linear and the project's GitHub issues, assigned ones first. An issue you pick stays after a restart, and **Unlink** keeps the branch key from linking it again.
 - **Pull request** shows the session's pull request with its checks and review. It offers **Re-run failed**, **Fix with agent**, **Fix conflicts**, **Address comments**, and **Mark ready** (`gh pr ready`) for a clean draft. The fixes go to the session itself.
 - **Artifacts** lists the pages in `artifacts/` the session made or changed, newest first. A row opens the page beside the chat, and **All artifacts** opens every page.
+- **Swarm** lists the workers of a session that [leads a swarm](/docs/swarms#follow-the-workers), where you can answer them or stop them all.
 - **Subagents** lists the subagents the session started, with a count such as "8 · 1 needs you · 1 working" in its title. The ones that need you come first, then the working, failed, stopped and done ones. A subagent that another one started sits under it.
 
 ### Subagents

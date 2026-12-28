@@ -34,7 +34,7 @@ With Relay chosen, the Phone tab says "Sign in to reach this computer from anywh
 
 The dialog offers two ways:
 
-- **Continue with GitHub** shows a code to approve on GitHub.
+- **Continue with GitHub** opens GitHub in your browser. Approve there, and Arakun comes to the front, signed in. It waits 15 minutes. If your browser is on another computer, press **Use a code instead** and enter the code on GitHub's page.
 - **Email me a code** sends a six-digit code from `sign-in@arakun.ai` to the address you type. Type it in the dialog. It works once, for 10 minutes.
 
 Either way makes an account if you have none. An account made by email is not the same as one made with GitHub, so sign in the same way on every device, or link both to one account in Settings › Account.
@@ -120,7 +120,7 @@ When you open a session, the page and the app show a loader until the computer s
 
 In the app, the count of changed files on top of a session opens the files it changed, turn by turn. Tap a file for its diff, read-only, as on the page.
 
-The app shows the same [private card](/docs/start-a-session#when-the-agent-needs-a-secret) when an agent asks for a secret.
+The app shows the same [private card](/docs/start-a-session#when-the-agent-needs-a-secret) when an agent asks for a secret. It also has your [keychain](/docs/keychain#on-the-phone).
 
 After you sign in, the app asks once whether to send crash reports. Settings in the app changes the answer. See [Crash reports](/docs/crash-reports#the-phone-app).
 
@@ -212,6 +212,18 @@ Shortcuts stay on that phone. For the page, they stay in its browser.
 ### Subagents
 
 On the page and in the app, a subagent the agent started shows as a card with its name, task, state, run time and latest step. A subagent that waits for an answer says **Needs you** and what it asks, such as a command it wants to run. Tap it to read the subagent's transcript, read-only. Back returns to the session. A line over the box says how many subagents run on in the background.
+
+### Swarms
+
+A [swarm](/docs/swarms) is one row in the list. The workers are under their captain's row, which carries a helm and counts them, such as "6 workers · 1 needs you · 3 working". A worker that asks for something keeps a row of its own, with **Deny** and **Hold to allow**.
+
+The captain's session lists its workers, and a worker's session names its captain. The phone starts no swarm.
+
+### History
+
+Under the files of a session's **Changes** is the [history](/docs/history-and-undo) of the folder it works in, on the computer or on a server. **Undo** on a row takes that entry back, after it asks. It waits while a turn runs there. Restoring, syncing and landing are done on the computer.
+
+A computer or server with an older Arakun says so instead of listing rows.
 
 ### Pictures and formatting
 

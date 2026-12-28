@@ -51,14 +51,19 @@ Press <kbd>Ctrl+T</kbd>, or click **New session** at the top of the sidebar. A c
 
 **Pick the agent and the model**
 
-The menu next to the composer lists the models of the agent in use, its reasoning levels and, where the agent has one, a fast mode switch. The strip of agent icons at the bottom shows another agent's models. Pick one of them to switch to that agent. The menu also offers the [agents from the ACP registry](/docs/acp-registry-agents). The chip beside the menu sets the agent's mode, such as Plan mode.
+One menu in the composer sets the model, the focus and the permissions. It lists the models of the agent in use, its reasoning levels and, where the agent has one, a fast mode switch.
+
+- Type to search the models of every agent, by model or agent name.
+- The strip of agent icons at the bottom shows another agent's models. Pick one of them to switch to that agent. The strip also offers the [agents from the ACP registry](/docs/acp-registry-agents).
+- **Permissions** sets what the agent may do without asking, or its mode, such as Plan mode. <kbd>Shift+Tab</kbd> in the composer steps through these without the menu.
+- **Lead a swarm** has the session split the work over other sessions. See [Swarms](/docs/swarms).
 
 </Step>
 <Step>
 
 **Pick a focus**
 
-The focus chip beside the agent says what the session is for. See [Pick a focus](#pick-a-focus).
+**Focus**, in the same menu, says what the session is for. See [Pick a focus](#pick-a-focus).
 
 </Step>
 <Step>
@@ -77,7 +82,7 @@ The focus chip beside the agent says what the session is for. See [Pick a focus]
 
 ## Pick a focus
 
-The focus chip beside the agent in the composer says what a new session is for: **Code**, **Talk**, **Research**, **Write** or **Plan**. Pick it before the first prompt. After that the session keeps it, also when you hand it to another agent. The chip shows the focus unless it is Code.
+**Focus**, in the composer's menu, says what a new session is for: **Code**, **Talk**, **Research**, **Write** or **Plan**. Pick it before the first prompt. After that the session keeps it, also when you hand it to another agent. The composer's chip shows it.
 
 - A repository's sessions start as Code, and a [space](/docs/projects-and-worktrees#add-a-folder-as-a-space)'s as Talk. Your pick stays for the environment's next session.
 - Every agent is told what the focus asks of it: Claude Code in its system prompt, the other agents with the first prompt. Workers AI stops calling itself a coding agent.
@@ -145,7 +150,7 @@ The title bar holds the sessions you pin to it. Drag a row up to the bar, or pre
 
 A session of two screens or more shows an outline on its right edge: a long, bright line for each of your prompts and short, dimmer lines for what the agent did after it, with a box over the part on screen. The lines fade away from the box toward both ends. Drag the box to scroll, or drag it to the end to follow new output again. Click a turn outside the box to bring its prompt to the top. Point at a turn to see its prompt, number, time, steps and errors.
 
-<kbd>PageUp</kbd> and <kbd>PageDown</kbd> scroll the session by a page. <kbd>Shift+PageUp</kbd> and <kbd>Shift+PageDown</kbd> go to the prompt before or after. While you are scrolled up, a round button over the transcript goes back to the end, as <kbd>Ctrl+End</kbd> does. It says **New below** when the agent wrote more, and **Needs you** when a permission or secret request waits further down.
+<kbd>PageUp</kbd> and <kbd>PageDown</kbd> scroll the session by a page. <kbd>Shift+PageUp</kbd> and <kbd>Shift+PageDown</kbd> go to the prompt before or after. While you are scrolled up, a round button over the transcript goes back to the end, as <kbd>Ctrl+End</kbd> does. It says **New below** when the agent wrote more. When a request waits out of view, it says **Needs you** and what the agent asks, such as "Run a command", and a click goes to that request.
 
 To hand a running session to another agent, open the model menu, pick that agent in the strip and click **Continue with**.
 
@@ -216,7 +221,11 @@ To keep a secret for the project's later sessions, turn on **Save for this proje
 - `use_saved_secret` gives an agent a fresh `secret-ref:` handle, which works once like any other, or a private file with `deliver: "file"`.
 - A card with several fields saves each as "name (field)".
 
-Settings › Project › Saved secrets lists them, masked. **Rename**, **Replace** and **Remove** manage each one, and no screen shows a stored value. **Variable** sets one as an environment variable, such as `STRIPE_KEY`, that the project's agents start with, sandboxed or not. Tools that read the variable then work without the value passing through the chat. The agent's commands can read it, as they can a file. It applies to sessions started afterwards.
+Settings › Project › Saved secrets lists them, masked. **Rename**, **Replace** and **Remove** manage each one, and no screen shows a stored value. **Move to keychain** makes one work in your other projects and on your other devices too. **Variable** sets one as an environment variable, such as `STRIPE_KEY`, that the project's agents start with, sandboxed or not. Tools that read the variable then work without the value passing through the chat. The agent's commands can read it, as they can a file. It applies to sessions started afterwards.
+
+#### Save a secret for every project
+
+**Save to keychain** on the card keeps the secret in your [keychain](/docs/keychain), for the projects you allow, on your computers and in cloud environments. It needs an Arakun account and a card with one field.
 
 #### Answer from a password manager
 

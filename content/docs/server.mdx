@@ -136,6 +136,7 @@ Its sessions open in the same tabs, with the same composer, as sessions here. Se
 - The Explorer lists its files, and they open in file tabs (text only). `@` in the composer completes its paths.
 - A file you attach from this computer, such as an image, a log or a PDF, goes to the server with the prompt: up to 5 MB each and 15 MB for one prompt. A larger image goes as a smaller copy. A relative path still names a file in the server's folder. An older `arakun-server` takes images only.
 - The [Artifacts tab](/docs/more-tabs#artifacts) shows the pages of the folder's `artifacts/`, and **New artifact** and **Change** start their session on the server.
+- The [history](/docs/history-and-undo) of a folder, undo, who wrote each line, conflicts, sync and land work there too. The server keeps the checkpoints of the turns that run on it.
 - Fork, compact, rewind and `/stage` run on the server. A fork opens as a new session there, and so does a rewind unless the agent takes the same session back, as Claude Code does. "Continue with" hands the session to another agent on that server.
 - When an agent there needs a login, token or password, it asks with the same [private card](/docs/start-a-session#when-the-agent-needs-a-secret) as in the app, and the phone page shows it too. What you type goes only over an encrypted connection: the relay, Tailscale or https. Over `--reach lan`, the card offers only **Decline**. A sandboxed agent on a server doesn't get the card yet.
 - When the agent is not signed in on that server, the session shows a card with **Sign in in a terminal**. It runs the agent's sign-in in a terminal on the server.
@@ -190,15 +191,18 @@ Asking for access, making a cloud environment and waking one need a GitHub accou
 
 With access, **New cloud environment** makes one. The first start takes a few minutes, and its card shows the steps: start the environment, install Arakun and the agents, connect to it, and sign an agent in. The step under way shows how long it has run, and says so when it takes longer than usual. A step that fails says why, with **Try again** or **Connect again**.
 
-The last step offers **Sign in to Claude**, **Sign in to Codex** and **Skip**. A sign-in button opens a terminal in the environment's `/work` with `claude /login` or `codex login`. The sign-in stays on the environment's own disk, and nothing is copied from this computer. If you skip, a session there offers the sign-in when it needs one. The buttons stay on the card until the app restarts, so you can sign the other agent in too.
+The last step offers **Sign in to Claude**, **Sign in to Codex** and **Skip**. A sign-in button opens a terminal in the environment's `/work` with `claude /login` or `codex login`. The sign-in stays on the environment's own disk, and nothing is copied from this computer. The card says when an agent is signed in there, and its button goes. The button for the other agent stays until the app restarts.
+
+The step ends by itself when an agent is already signed in, such as in an environment made from a checkpoint, or when your [keychain](/docs/keychain) gave the environment an API key for one. If you skip, a session there offers the sign-in when it needs one.
 
 The free plan gives 3, named Cloud, Cloud 2 and Cloud 3. The section lists each by name, with whether it is awake and why it stopped, and **Wake**, **Stop** and **Remove**. It also shows the hours left this month: 20 hours a month, which your cloud environments share. The phone's Computers screen has the same.
 
-Pick a cloud environment in the Computers tab for its page, which adds three cards:
+Pick a cloud environment in the Computers tab for its page, which adds these cards:
 
 - **Preview** opens a web server that runs there, by its port, in your browser. The environment has to be awake, and the server has to listen on `0.0.0.0`. Only you can open it.
 - **Checkpoints** keeps its files as they are now, under a name. **Restore** gives the environment those files, and first keeps the ones it has as **Before the last restore**. **Fork** makes another cloud environment with them. Neither brings back installed packages, Arakun's list of sessions there or the sign-in to your plan. You can't save or restore while an agent works.
 - **Network** limits its agents to the hosts you list with **Only these hosts**. `*.example.com` is every name under example.com. GitHub, npm and the agents' own services always work.
+- **Keychain** shows the secrets the environment has from your [keychain](/docs/keychain#in-a-cloud-environment), with **Unlock**, **Take back** and **Lock**.
 
 On the phone, tap a cloud environment under **Cloud** in Computers for a screen of its own, with **Wake**, **Stop**, **Remove** and **Sleep after**. **Open a preview** opens a web server that runs there in the phone's browser, by its port. **Checkpoints** saves the files as they are now, and restores, forks or removes a saved one. **Network** limits its agents to the hosts you list.
 
