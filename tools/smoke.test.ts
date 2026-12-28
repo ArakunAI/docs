@@ -31,6 +31,11 @@ const load = async (path: string, accept = 'text/html') => {
   const response = await fetch(base + path, { headers: { accept }, redirect: 'manual' })
   return { body: await response.text(), response }
 }
+const search = async (body: string) => {
+  const response = await fetch(`${base}/docs/api/search`, { method: 'POST', body })
+  assert.equal(response.status, 200)
+  return response.text()
+}
 const urlsIn = (text: string, pattern: RegExp) =>
   [...text.matchAll(pattern)].map((match) => (match.groups?.url ?? '').replaceAll('&amp;', '&'))
 
@@ -91,12 +96,17 @@ test('a page is Markdown at its .md address and for a client that asks for it', 
 })
 
 test('search finds a page and the sitemap lists them all', async () => {
-  const { body } = await load('/docs/api/search?query=worktree')
-  assert.ok((JSON.parse(body) as { url: string }[]).some(({ url }) => url.startsWith('/docs/')))
+  assert.ok(
+    (JSON.parse(await search('worktree')) as { url: string }[]).some(({ url }) =>
+      url.startsWith('/docs/')
+    )
+  )
+  // A query in an address would end up in the Worker's logs.
+  assert.equal((await load('/docs/api/search?query=worktree')).response.status, 405)
   // The text for search is cut from the page before its facts are filled, unless we help.
-  const byFact = await load('/docs/api/search?query=ARAKUN_VERSION')
-  assert.ok(byFact.body.includes(`ARAKUN_VERSION=v${facts.version}`))
-  assert.ok(!byFact.body.includes('{{'))
+  const byFact = await search('ARAKUN_VERSION')
+  assert.ok(byFact.includes(`ARAKUN_VERSION=v${facts.version}`))
+  assert.ok(!byFact.includes('{{'))
   const sitemap = await load('/docs/sitemap.xml')
   assert.equal(sitemap.body.match(/<loc>/gu)?.length, pages.length)
 })

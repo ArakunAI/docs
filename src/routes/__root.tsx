@@ -1,11 +1,16 @@
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 import { RootProvider } from 'fumadocs-ui/provider/tanstack'
 import type { ReactNode } from 'react'
-import { useEffect } from 'react'
+import { lazy, useEffect } from 'react'
 import { DocsLink } from '#/components/DocsLink'
 import { site } from '#/facts'
-import { watchConsent } from '#/lib/analytics'
+import { startAnalytics } from '#/lib/analytics'
 import appCss from '#/styles.css?url'
+
+// Its own file, loaded after the page: most visits never search.
+const SearchDialog = lazy(async () => ({
+  default: (await import('#/components/SearchDialog')).SearchDialog,
+}))
 
 export const Route = createRootRoute({
   head: () => ({
@@ -30,7 +35,7 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: ReactNode }) {
-  useEffect(watchConsent, [])
+  useEffect(startAnalytics, [])
   // A tab left open across a deploy asks for page chunks the new build no longer has. A
   // reload gets the new build.
   useEffect(() => {
@@ -47,7 +52,7 @@ function RootDocument({ children }: { children: ReactNode }) {
       <body>
         <RootProvider
           components={{ Link: DocsLink }}
-          search={{ options: { api: `${site.docsPath}/api/search` } }}
+          search={{ SearchDialog }}
           // The website keeps the visitor's theme in localStorage under next-themes' own
           // key, `theme`, with the same values, so the choice carries over.
           theme={{ hotKey: false }}

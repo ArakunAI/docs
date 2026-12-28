@@ -21,8 +21,9 @@ Read it first.
 - **Never describe the app from memory.** Check its repository at the version in
   `src/facts.ts`.
 - **Links to the website** use the full URL. The router can't open its pages.
-- **No tracking without consent.** `src/lib/analytics.ts` loads PostHog only after a yes in
-  the website's banner.
+- **No analytics cookie without consent.** `src/lib/analytics.ts` does what the website's
+  `src/analytics.ts` does: cookieless until the website's banner is accepted.
+- **Never keep what a reader types in the search:** not in an address, a log or PostHog.
 - Fumadocs, TanStack Start and `cf` are newer than you may know. Read their installed
   types, or their docs, before you use them.
 - Write plain, short sentences. Comments say why, not what.

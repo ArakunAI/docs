@@ -1,9 +1,11 @@
 import type { PostHog } from 'posthog-js'
 
 /**
- * PostHog, only for a visitor who said yes in the website's cookie banner. The docs are on
- * the same origin, so the answer is in this localStorage key. No answer means no: nothing
- * loads and nothing is sent. The banner itself stays on the website.
+ * PostHog, the way the website runs it (its src/analytics.ts). It counts every visitor,
+ * but only one who accepted the website's cookie banner gets its cookie. Until then, and
+ * after a no, it runs cookieless: it keeps no id in the browser, and PostHog's servers tell
+ * visits apart with a hash that changes every day. The docs are on the website's origin,
+ * so its banner's answer is in this localStorage key. There is no banner here.
  */
 const CONSENT_KEY = 'analytics-consent'
 
@@ -14,9 +16,7 @@ const HOST = 'https://events.arakun.dev'
 // A dev server would count its own clicks as visitors'.
 const LOCAL = /^(?:localhost|127\.0\.0\.1|\[::1\]|.+\.localhost)$/u
 
-let posthog: PostHog | undefined
-
-function hasConsent(): boolean {
+function accepted(): boolean {
   try {
     return localStorage.getItem(CONSENT_KEY) === 'granted'
   } catch {
@@ -24,45 +24,52 @@ function hasConsent(): boolean {
   }
 }
 
-async function sync() {
-  if (!hasConsent()) {
-    // Deletes PostHog's cookie and storage too.
-    posthog?.opt_out_capturing()
-    return
-  }
-  if (!posthog) {
-    const sdk = await import('posthog-js')
-    // The answer can change while the SDK loads.
-    if (posthog || !hasConsent()) {
-      return
-    }
-    ;({ posthog } = sdk)
-    // The website's settings, so a visit that crosses over stays one visit. One differs: its
-    // `cookieless_mode` keeps counting after a no, and here a no stops everything.
-    posthog.init(TOKEN, {
-      api_host: HOST,
-      ui_host: 'https://us.posthog.com',
-      defaults: '2026-05-30',
-      opt_out_capturing_by_default: true,
-      opt_out_persistence_by_default: true,
-      person_profiles: 'identified_only',
-      disable_session_recording: true,
-      advanced_disable_flags: true,
-    })
-  }
-  if (posthog.get_explicit_consent_status() !== 'granted') {
+async function start(): Promise<PostHog> {
+  const { posthog } = await import('posthog-js')
+  posthog.init(TOKEN, {
+    api_host: HOST,
+    ui_host: 'https://us.posthog.com',
+    defaults: '2026-05-30',
+    // Opted out means cookieless, not silent.
+    cookieless_mode: 'on_reject',
+    // No answer counts as a no. A visitor who accepted sends nothing until `sync` opts
+    // them in, if posthog-js forgot it.
+    opt_out_capturing_by_default: !accepted(),
+    // Opting out also deletes PostHog's cookie and storage, and keeps them off.
+    opt_out_persistence_by_default: true,
+    person_profiles: 'identified_only',
+    // Autocapture stays on for clicks. It never reads what is typed into a field, and it
+    // skips the search dialog (src/components/SearchDialog.tsx).
+    disable_session_recording: true,
+    advanced_disable_flags: true,
+    // The website puts this on every event. The docs are in English only.
+    before_send: (event) =>
+      event && { ...event, properties: { ...event.properties, site_language: 'en' } },
+  })
+  return posthog
+}
+
+/** Brings PostHog in line with the banner's answer. */
+function sync(posthog: PostHog) {
+  const cookies = posthog.get_explicit_consent_status() === 'granted'
+  if (accepted() && !cookies) {
     posthog.opt_in_capturing()
+  }
+  // Not for a visitor with no answer: opting out stores the choice, and they made none.
+  else if (!accepted() && cookies) {
+    posthog.opt_out_capturing()
   }
 }
 
-/** Starts PostHog if the visitor allows it, and follows an answer given in another tab. */
-export function watchConsent(): () => void {
+/** Starts PostHog, and follows an answer given in another tab. */
+export function startAnalytics(): () => void {
   if (LOCAL.test(location.hostname)) {
     return () => undefined
   }
+  const started = start()
   // Without the SDK the page works the same, so a blocked or failed download is no error.
   const update = () => {
-    sync().catch(() => undefined)
+    started.then(sync).catch(() => undefined)
   }
   const onStorage = (event: StorageEvent) => {
     if (event.key === CONSENT_KEY || event.key === null) {
