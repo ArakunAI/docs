@@ -10,7 +10,7 @@ Terminals and agents started by Arakun get `ARAKUN_SOCKET` and `arakun` on their
 In a session, an agent's `arakun` command shows as what it does, such as "Search memory", "Click" or "New agent". Open the row to see the command and its output. A line that does more than the `arakun` command, such as a pipe, shows the command as typed.
 
 <Callout type="info" title="Sandboxed agents">
-An agent in a sandboxed project reaches Arakun through a socket of its own. That socket refuses `arakun run` and anything else that would act outside the sandbox. It takes `arakun agent` only from a session that [leads a swarm](/docs/swarms#in-a-sandboxed-project), for its own workers.
+An agent in a sandboxed project reaches Arakun through a socket of its own. That socket refuses `arakun run` and anything else that would act outside the sandbox. It takes `arakun agent` only from a session that [leads a swarm](/docs/swarms#in-a-sandboxed-project), for its own workers. Of `arakun automation` it takes only `list`, `show` and `history`, and `arakun clean` only lists.
 </Callout>
 
 ## Everyday commands
@@ -159,6 +159,28 @@ Run from a session, `--report` sends the new session's last message, up to 4,000
 `arakun agent wait` takes several ids and waits until all of them stop working, at most 3600 seconds. With `--any` it returns as soon as the first one stops. `arakun agent pending` lists what headless agents and sessions in the window wait on you for. For a session in the window, `approve` and `deny` need no `req_id`.
 
 See [Headless agents](/docs/headless-agents).
+
+</Accordion>
+<Accordion title="Automations">
+
+```sh
+arakun automation list                # what runs by itself in this project, and its last run
+arakun automation run Tests --wait    # run one now, and wait until it ends
+arakun automation history Tests       # its last runs, and why one was skipped
+```
+
+`arakun automation` also takes `show`, `add`, `edit`, `on`, `off` and `remove`. See [Automations from a terminal](/docs/automations#from-a-terminal).
+
+</Accordion>
+<Accordion title="Clean up environments">
+
+```sh
+arakun clean                          # what can go, why the rest stays, and the space it frees
+arakun clean --yes                    # remove it, and free old build output
+arakun clean --yes fix/login          # only this branch, folder name or path
+```
+
+`--no-build-output` leaves build output alone, `--all` lists every environment that stays, and `--json` prints JSON. See [Clean up now](/docs/projects-and-worktrees#clean-up-now).
 
 </Accordion>
 <Accordion title="History and undo">

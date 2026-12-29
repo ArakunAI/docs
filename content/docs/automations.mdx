@@ -1,0 +1,259 @@
+---
+title: Automate work
+description: "Start an agent, a command, a notice or a merge on a schedule or when something happens on GitHub, and see how every run went."
+sidebarTitle: Automations
+---
+
+An automation is work Arakun starts for you. It has a **trigger** (what starts it), one or more **steps** (what it does, in order) and a place where they run. Its **History** says how each run went, and why one was skipped.
+
+An automation belongs to the computer you made it on, or to a [server](/docs/server) you choose. Your computer runs it only while Arakun is open. A server runs it with the window closed. A run starts within about 20 seconds of its time.
+
+## Make one
+
+### In the Automations tab
+
+Turn on Automations in Settings › Tabs. The tab lists the automations of every project.
+
+**New automation** starts from a sentence, a template or an empty editor. Nothing is saved until you press **Save**. The tab has [keys of its own](/docs/keyboard-shortcuts#the-automations-tab).
+
+### With a sentence
+
+Type it in the [palette](/docs/the-palette), or in **Describe it** at the top of the editor. Arakun reads sentences like these on your computer:
+
+```text
+every weekday at 9, review yesterday's commits
+every 30 minutes, run npm test
+on the 1st of every month at 9, write the changelog
+when a pull request is opened, look it over
+when checks fail on my pull requests, fix them
+when main gets new commits, run npm test
+every time CI fails on main, fix the build and let me know
+merge #64 when the checks pass and tell me
+remind me every weekday at 9 to plan the day
+```
+
+- Put a comma between when and what. A schedule needs a time.
+- The palette shows what Arakun understood, and you confirm it. In the editor, the sentence fills in the fields.
+- One from the palette runs in the environment on screen. The editor picks a place from the trigger and the steps, and you can change it.
+- A sentence about one pull request or session waits 24 hours, unless it says how long, such as "for 2 hours". One that repeats has no end.
+
+When Arakun can't read a sentence, it offers to ask Claude. Only when you press <kbd>Enter</kbd> on that offer does it send the sentence, the titles of up to 40 sessions with secrets taken out, and your local time to Anthropic through Claude Code.
+
+### From a template
+
+| Template | Starts | Does |
+| --- | --- | --- |
+| Morning brief | Weekdays at 09:00 | An agent lists the pull requests and issues that wait on you |
+| Fix failing checks | Checks fail on a pull request of yours | An agent finds the cause, fixes it and pushes |
+| Look over new pull requests | A pull request is opened, yours too | An agent writes up what to check. It only reads. |
+| Find critical bugs | Weekdays at 09:00 | An agent looks for serious bugs in yesterday's commits |
+| Weekly changelog | Fridays at 16:00 | An agent writes up what changed this week |
+| Audit dependencies | Mondays at 10:00 | An agent lists outdated and vulnerable packages |
+| Keep up with main | The default branch gets new commits | Runs the project's check command |
+| Run the tests | By hand | Runs the project's check command |
+
+## Pick what starts it
+
+| Trigger | Runs | Starts when |
+| --- | --- | --- |
+| By hand | When you say so | You press **Run now** or run `arakun automation run` |
+| A schedule | Every time | Its time comes |
+| Once, at a moment | Once | That moment comes |
+| A pull request is opened | Every time | Anyone, or only someone else, opens one in the project's repository |
+| Checks fail on a pull request of mine | Every time | The checks of an open pull request you wrote fail, once for each commit |
+| Checks pass on a pull request | Once | The checks of the pull request you name passed. With a merge step, nothing else may block the merge either. |
+| A pull request is merged | Once | The pull request you name is merged |
+| CI fails on a branch | Every time, or once | A workflow run on that branch fails |
+| A branch gets new commits | Every time | The default branch, or one you name, has a new commit on GitHub |
+| A session finishes | Once | The session's turn ends |
+
+An automation that runs once turns itself off afterwards. **Run now** works on one that is off too. It asks which pull request when the automation waits for any, and asks before it merges.
+
+The triggers about pull requests, CI and branches need the GitHub CLI signed in on the computer that runs the automation. Without it, the automation says **Needs GitHub** and waits.
+
+What happened before you made the automation, or while it was off, doesn't start it.
+
+### Schedules
+
+A schedule follows the clock of the computer it runs on. It can run:
+
+- every so many minutes (5 at least) or hours,
+- every hour, at a minute you choose,
+- every day, or on chosen days of the week, at a time,
+- on a day of the month, at a time. In a shorter month, the 31st is its last day.
+
+There are no cron expressions. A cron job of your own can run `arakun automation run` while Arakun is open.
+
+## Choose the steps
+
+Steps run in order. When one fails, the run stops there.
+
+- **An agent with a prompt** starts a new session. Pick the agent and the model, or leave them to the environment. The step is done when the agent's turn ends.
+- **A command** runs in a terminal of the environment. Exit code 0 is done. Any other fails the run.
+- **A notice** shows your text.
+- **A merge** of the pull request: squash, merge or rebase. It works only with the trigger "Checks pass on a pull request", and merges only the commit whose checks passed.
+
+An agent starts with the permissions its environment remembers. The editor shows that level, and warns when the agent never asks before it acts, since nobody watches these runs. When an agent does ask, the run waits and its session goes to Needs you.
+
+### Use what happened
+
+When something on GitHub or a session started the run, a command gets these variables:
+
+| Variable | What it holds |
+| --- | --- |
+| `ARAKUN_EVENT` | `opened`, `checks-fail`, `checks-pass`, `merged`, `ci-fails`, `branch-moves` or `session-done` |
+| `ARAKUN_PR_NUMBER` | The pull request's number |
+| `ARAKUN_PR_BRANCH` | The pull request's branch |
+| `ARAKUN_SHA` | The commit the run is about |
+| `ARAKUN_RUN_URL` | The address of the failed workflow run |
+
+Use them in a command such as `gh pr checks "$ARAKUN_PR_NUMBER"`. Keep the quotes, because someone else chose the branch's name.
+
+An agent gets the same facts after your prompt, with the repository and the pull request's title and address. They are marked as data, not instructions.
+
+<Callout type="warn">
+Anyone who can open a pull request writes its title and names its branch. Marking that text as data makes it less likely that an agent follows it, not impossible. For pull requests by other people, ask the agent to read and report, and give its environment a permission level that asks.
+</Callout>
+
+## Choose where it runs
+
+- **The main checkout** is the usual place.
+- **An environment you name.** When it is gone, the run fails and says so.
+- **A new environment each time** gets a new branch from the project's base branch, named after the automation. Use it for agents that change code.
+- **The pull request's environment** is the one on that pull request's branch, made if there is none. Arakun first moves it to the newest commit, unless it has changes or commits of its own.
+
+In an environment that was just made, the project's setup script runs first. If it fails, the run fails.
+
+With a new environment each time, Arakun keeps those of the last 5 runs. It removes older ones by the rules of [every cleanup](/docs/projects-and-worktrees#remove-old-environments), so one with work that is nowhere else stays. When a setup script writes a file such as `.env`, they all stay. Delete those yourself.
+
+### Pull requests from forks
+
+An agent or a command that works on a fork's pull request can run what its author wrote. So Arakun skips the run unless the author can push to the repository or is you. When GitHub doesn't say, it skips the run too. The same holds for a failed CI run of a fork.
+
+**Run now**, and `arakun automation run` in a terminal of your own, let a fork's pull request through. Read the code first.
+
+An automation with only notices still tells you, and a merge you set up still merges.
+
+### On a server
+
+With a [server](/docs/server) paired, **Runs on** in the editor puts the automation there. The project needs a folder on that server. The steps use the server's folders, agents and GitHub sign-in.
+
+- A server can't watch CI, merge a pull request or see your computer's sessions. The editor says so.
+- It runs no setup script, and keeps only the exit code of a command, not its output.
+- While the server can't be reached, its automations are greyed and can't be changed. **Try again** connects at once.
+- To move an automation, pick another computer under **Runs on** and save. Its history stays behind.
+- Notices go to the app and your phone. While no app is connected, the server keeps the last 20.
+- Removing the server from the app doesn't stop its automations. Remove them or turn them off first.
+- A [cloud environment](/docs/server#cloud-environments) runs none while it sleeps, and a schedule doesn't wake it.
+
+## See how it went
+
+Pick an automation in the tab to see its runs, newest first: how each ended, what started it, how long it took, and a button to its session or terminal. **Stop this run** ends one that is still going. Arakun keeps the last 50 runs, for 90 days at most.
+
+| State | What it means |
+| --- | --- |
+| In line | It waits for a free place, for its last run or for room in the plan |
+| Running | A step is at work |
+| Waiting on you | Its agent needs a permission or an answer |
+| Done | Every step is done |
+| Failed | A step failed, or the run couldn't start. The line under it says why. |
+| Skipped | It didn't run. The reason is beside it. |
+| Stopped | You stopped it, or Arakun closed during the run |
+
+A run that fails shows a notice. **Tell me** in the editor changes that to a notice after every run, or none.
+
+### Why nothing happened
+
+A skipped run gives its reason and sends no notice:
+
+| Reason | What happened |
+| --- | --- |
+| Arakun was closed | A scheduled time passed over an hour ago, while Arakun was closed or the computer slept |
+| The last run was still going | The run before it hadn't ended. One that waits on you counts. |
+| The plan's limit is nearly used | The agent is Claude Code, and 90% or more of its 5-hour limit was used |
+| #64 comes from a fork | See [Pull requests from forks](#pull-requests-from-forks) |
+
+When there is no run at all, look at the top of the automation. Its switch may be off, it may say **Needs GitHub**, or it says what it waits for, such as "Waiting for checks".
+
+Arakun doesn't notice checks that failed or commits that landed while it was closed. Press **Run now** for those. It does notice a pull request that was opened meanwhile.
+
+## Limits
+
+- **Sessions at once.** At most 3 agents of automations work at the same time on a computer. More runs wait in line. The tab's **⋯** menu sets it from 1 to 20 for your own computer.
+- **Six runs an hour.** An automation that events or agents started 6 times within an hour turns itself off at the next one and tells you. Schedules, **Run now** and your own terminal don't count.
+- **No run of its own.** An automation doesn't start on what its own runs do, and a session it started can't run it again.
+- **The plan's limit.** From 90% of Claude Code's 5-hour limit, a schedule or an event starts no Claude Code session. An automation that runs once waits in line instead.
+
+<Callout type="warn">
+These keep a mistake small, but don't catch every loop. Arakun can miss commits a run makes outside its folder, or a second pull request from one run. An agent without a sandbox can also look like your own terminal.
+</Callout>
+
+Under **More** in the editor:
+
+- **If it is still running:** skip the new run, or let one wait.
+- **If it was missed:** skip it, or run once when Arakun opens. A schedule skips and a single moment runs late, unless you choose otherwise. A time missed by less than an hour always runs.
+- **Stops waiting after:** 1, 3, 7 or 30 days, or never.
+
+## From a terminal
+
+`arakun automation` works with the automations of the project the current folder is in.
+
+```sh
+arakun automation add --name "Tests" --by-hand --run "npm test"
+arakun automation add --name "Morning brief" --days mon,tue,wed,thu,fri --at 09:00 \
+  --agent claude --prompt "List the pull requests that wait on me."
+arakun automation add --name "Fix checks" --when checks-fail --in pull \
+  --agent --prompt "Fix the failed checks and push."
+arakun automation list
+arakun automation show Tests
+arakun automation run Tests --wait           # until the run ends
+arakun automation run "Fix checks" --pr 64   # on this pull request
+arakun automation history Tests -n 5
+arakun automation edit "Morning brief" --at 08:30
+arakun automation off Tests                  # or on
+arakun automation remove Tests
+```
+
+Name one by its id or its whole name. `arakun automation --help` lists every flag.
+
+- **When:** `--by-hand`, `--every 30m`, `--daily 09:00`, `--days mon,thu --at 09:00`, `--monthly 1 --at 09:00`, `--at "tomorrow 09:00"`, or `--when` with `checks-pass`, `merged`, `opened`, `checks-fail`, `ci-fails` or `branch-moves`. `checks-pass` and `merged` need `--pr`, and `ci-fails` needs `--branch`.
+- **What:** `--agent` with `--prompt`, `--run`, `--notice` and `--merge` run in the order you give them. In `edit`, they replace all the steps.
+- **Where:** `--in` takes `main`, `new`, `pull` or an environment's name. `--on <server>` puts it on a paired server, and `--on this-computer` brings it back. A server's automations have ids such as `build-box:7`.
+
+| Exit code of `run` | When |
+| --- | --- |
+| 0 | With `--wait`, the run is done. Without it, the run started or got in line. |
+| 1 | It failed or was stopped, or it couldn't start |
+| 2 | It was skipped, or a flag is wrong |
+| 3 | You didn't allow what an agent asked |
+
+In a terminal of your own, `run` doesn't ask first. One that merges then merges without waiting for the checks.
+
+The model, how to merge, everything under **More**, the trigger "A session finishes" and pull requests opened by anyone are only in the editor. `--when opened` leaves out your own.
+
+### When an agent uses it
+
+An agent in a session can use the same command. `add`, `edit`, `remove`, `on` and `off` show a card in its session with every step in full, where it runs and with which permissions. Nothing changes before you press **Allow**. On **Don't allow**, or with no answer in 10 minutes, nothing is saved.
+
+An agent's `run` shows a card only when the automation merges. It counts toward the six an hour, skips a fork's pull request, and is refused while the automation is off.
+
+A sandboxed agent can only use `list`, `show` and `history`.
+
+## On the phone
+
+**Automations**, under the account button of the [phone app and page](/docs/phone-remote), lists the automations of the computers in your account, with their switches and last runs. A row opens its History, with **Run now** and the sessions its runs started.
+
+- One that merges asks first. Hold the button to merge. It doesn't wait for the checks.
+- One that waits for any pull request runs only from the computer, where you choose which.
+- You make and change automations on the computer. The phone doesn't show what their steps say.
+- When an agent asks to add or change one, its session on the phone shows the whole card, with **Hold to allow** and **Don't allow**.
+
+A run that fails sends the phone a notice, unless its session already did or **Tell me** is set to never.
+
+## Where they are kept
+
+Automations are in `automations.json` and their runs in `automation-runs.json`, in Arakun's data folder. A server has its own, in its `server` folder. Change them in the tab or with `arakun automation`: while Arakun runs, it writes over these files.
+
+<Callout type="info">
+The first start after v0.51 moves the automations and reminders you had here. One whose environment was already gone moves to the main checkout.
+</Callout>

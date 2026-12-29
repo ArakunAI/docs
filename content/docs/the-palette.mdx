@@ -72,7 +72,7 @@ A reminder rings on the [Dynamic Island](/docs/dynamic-island). One that comes d
 ## Ask in plain words
 
 - A question offers a short answer from Claude Haiku, through Claude Code. Nothing is sent until you press <kbd>Enter</kbd> on the offer.
-- A sentence such as `merge #64 when the checks pass and tell me` becomes an automation once you confirm it. If Arakun can't read it, it offers to have Claude read it, again only on <kbd>Enter</kbd>.
+- A sentence such as `merge #64 when the checks pass and tell me` becomes an [automation](/docs/automations) once you confirm it. So does one that repeats, such as `every weekday at 9, review yesterday's commits`. If Arakun can't read it, it offers to have Claude read it, again only on <kbd>Enter</kbd>.
 - `move maps to harbor` moves a project to another [profile](/docs/arrange-sessions-and-tabs#group-projects-in-profiles). It shows from where to where first.
 - Any other sentence starts a session with it. <kbd>Tab</kbd> changes the model.
 
@@ -89,5 +89,5 @@ bind = SUPER, K, exec, arakun palette
 ```
 
 <Callout type="info">
-Pins are kept in `pins.json`, reminders in `rules.json`, to-dos in `todos.json` and what you open in `palette-frecency.json`, next to the state file.
+Pins are kept in `pins.json`, automations and reminders in `automations.json`, to-dos in `todos.json` and what you open in `palette-frecency.json`, next to the state file.
 </Callout>

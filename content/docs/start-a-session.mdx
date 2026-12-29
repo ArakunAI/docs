@@ -214,7 +214,7 @@ A password field in an agent's question is masked the same way, with **Show** to
 
 #### Save a secret for the project
 
-To keep a secret for the project's later sessions, turn on **Save for this project** on the card and give it a name. The agents of that project can then ask for it again by name instead of asking you.
+**Keep it** on the card says what happens to what you type. **Only this time** saves nothing, and is always chosen first. To keep a secret for the project's later sessions, choose **This project** and give it a name. The agents of that project can then ask for it again by name instead of asking you.
 
 - The project's entry in Arakun's state keeps only the name. The value stays in the system keyring.
 - Agents call `list_saved_secrets` for the names, never the values.
@@ -225,14 +225,25 @@ Settings › Project › Saved secrets lists them, masked. **Rename**, **Replace
 
 #### Save a secret for every project
 
-**Save to keychain** on the card keeps the secret in your [keychain](/docs/keychain), for the projects you allow, on your computers and in cloud environments. It needs an Arakun account and a card with one field.
+**Keychain**, under **Keep it**, saves the secret in your [keychain](/docs/keychain), for the projects you allow. It needs an Arakun account.
+
+- A key Arakun knows, such as Anthropic's or Stripe's, works at its own hosts, on your computers and in every cloud environment.
+- Anything else works on your computers only. To change that, press **Change**, turn on **Use it in cloud environments too** and add the hosts it may be sent to. Hosts an agent suggests are filled in only when you press **Use**.
+- A card with several fields saves each as "name (field)". A name your keychain already has gets the new value and keeps where it works.
+- Without a keychain, **Make it and save** makes one and then shows its recovery code.
+
+When the keychain can't be used, the card says why and keeps what you typed.
+
+#### Answer from your keychain
+
+While your keychain is open, **Keychain** is also next to **Value** and **Password manager** on the card. It lists the secrets that work where the agent is. **Use it** gives the agent that one secret for one use. It doesn't let the project use your keychain.
 
 #### Answer from a password manager
 
 To keep a key in 1Password instead of in Arakun, choose **Password manager** instead of **Value** on the card. Then enter a 1Password reference such as `op://vault/item/field`. In 1Password, **Copy Secret Reference** on the field copies it.
 
 - Arakun reads the value through the 1Password CLI (`op`) when you press **Save**.
-- With **Save for this project** on, the project keeps only the reference. Arakun reads the value again each time an agent needs it.
+- With **This project** chosen under **Keep it**, the project keeps only the reference. Arakun reads the value again each time an agent needs it.
 - **Check** reads a reference and says whether that worked, without showing the value.
 - Arakun remembers what it read, and what failed, until it quits, so you unlock 1Password once. **Refresh** forgets it.
 - A read waits up to 45 seconds for you to unlock 1Password.

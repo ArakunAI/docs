@@ -30,6 +30,7 @@ const names: Record<Exclude<CategoryId, 'other'>, string[]> = {
   agents: [
     'Agents',
     'Artifacts',
+    'Automations',
     'Claude',
     'CLI',
     'Command',
@@ -48,6 +49,7 @@ const names: Record<Exclude<CategoryId, 'other'>, string[]> = {
     'Changes',
     'Chat',
     'Chats',
+    'Cleanup',
     'Composer',
     'Drawing',
     'Editing',

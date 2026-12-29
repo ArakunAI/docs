@@ -44,16 +44,21 @@ Press **Add a secret** and fill in:
 
 - **Name:** what you call it, such as "Stripe test key".
 - **Value:** the key or token. When Arakun knows a key by how it starts, such as Anthropic's or Stripe's, it fills in the rest.
+- **Where it works:** your computers, every cloud environment, or the ones you pick.
+
+A secret that a cloud environment gets also has:
+
 - **Works at these hosts:** where a cloud environment may send it, such as `api.stripe.com`. `*.example.com` covers every name under it.
 - **Variable:** the environment variable agents in cloud environments find it in, such as `STRIPE_API_KEY`.
-- **Where it works:** your computers, every cloud environment, or the ones you pick.
 
 An agent can do anything the key allows at those hosts, so use a key with few permissions. No screen shows the value again after you save it.
 
 There are two more ways to add one:
 
-- **Save to keychain** on the card an agent [asks for a secret](/docs/start-a-session#when-the-agent-needs-a-secret) with. It is there when the card has one field.
-- **Move to keychain** on a secret in Settings › Project › Saved secrets.
+- **Keychain**, under **Keep it**, on the card an agent [asks for a secret](/docs/start-a-session#save-a-secret-for-every-project) with.
+- **Move** on a secret under Settings › Keychain › **Saved in projects**, which lists the saved secrets of every project on this computer. One button moves them all, except those your agents start with in a variable and those a password manager keeps. **Move to keychain** in Settings › Project › Saved secrets does the same for one.
+
+A secret leaves its project only once the keychain has it. If the keychain has another one with that name, the moved one is named after its project too.
 
 The keychain takes no Claude plan sign-in, because Anthropic doesn't let other apps store one. Use an API key, or sign in to Claude Code in the cloud environment.
 
@@ -66,7 +71,9 @@ The first time an agent of a project wants a secret, its session asks "Use Strip
 - **Allow in this project** lets every agent of the project use the secrets that work on your computers. Their commands can read the values.
 - **Decline** holds until that agent starts again.
 
-You answer in the session itself. A notice, the quick view and `arakun agent approve` can't answer for you. Settings › Project › **Use the keychain** changes the answer later.
+You answer in the session itself. A notice, the quick view and `arakun agent approve` can't answer for you. Settings › Project › **Use the keychain** changes the answer later. Settings › Keychain › **Projects that may use it** lists every project you allowed, and **Stop** takes it back, also from sessions that run.
+
+To give an agent one secret without allowing the project, answer its card with [a secret from your keychain](/docs/start-a-session#answer-from-your-keychain).
 
 Agents find the secrets with `list_saved_secrets` and `use_saved_secret`, next to the project's own.
 
@@ -108,7 +115,9 @@ The keychain then opens on the new device by itself. Without another device, pre
 
 The iOS and Android app has the same page and buttons. While it is open, it gives your cloud environments their secrets too. It can tell you when one waits for them, with **Notifications on this phone** on.
 
-The [phone page](/docs/phone-remote) in a browser can't open a keychain.
+When an agent asks for a secret, its card in the app can save what you type in the keychain, or use one you have.
+
+The [phone page](/docs/phone-remote) in a browser can't open a keychain, so its card only sends what you type.
 
 ## Who can read it
 

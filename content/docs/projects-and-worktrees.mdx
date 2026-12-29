@@ -37,7 +37,7 @@ To ask an agent something without adding a project, press <kbd>Ctrl+Shift+J</kbd
 
 The chat starts a session in Chats, a space Arakun keeps in its own data folder: `~/.local/share/arakun/chats/`, or `%LOCALAPPDATA%\arakun\chats\` on Windows. Arakun makes Chats the first time. Its sessions start with the Talk focus. If you remove Chats from the sidebar, the next New chat brings it back, with its files still there.
 
-Two tabs head the sidebar: **Work** lists your projects, and **Chats** lists your chats. New chat opens the Chats tab. To take the tabs out, use [Arrange sidebar](/docs/customize#arrange-the-sidebar). Chats is then listed with your projects.
+Two tabs head the sidebar: **Work** lists your projects, and **Chats** lists your chats. New chat opens the Chats tab. To take the tabs out, use [Arrange sidebar](/docs/customize#arrange-the-sidebar). Chats is then listed with your projects. With [profiles](/docs/arrange-sessions-and-tabs#group-projects-in-profiles) on, the tabs don't show, and **All projects** lists Chats.
 
 ## One session, one worktree
 
@@ -104,18 +104,55 @@ Once an environment's pull request is merged, Arakun archives it the same way. I
 
 ### Remove old environments
 
-Settings › Branches › Remove old environments (Off, 7, 14 or 30 days) removes a worktree once its pull request is merged or closed and it sat unused that long. It is off by default.
+Settings › Branches › Remove old environments (Off, 1, 7, 14 or 30 days) removes a worktree once its work is done and it sat unused that long. It is off by default. The work is done when:
+
+- its pull request is merged or closed, and has every commit, or
+- it has no pull request, and every commit is in origin's default branch or in a branch another environment has checked out.
+
+Arakun checks every hour. The environment's checkpoints and [history](/docs/history-and-undo) go with it, and a notice says how much space came back.
 
 An environment stays when it has:
 
 - uncommitted or untracked files,
 - git-ignored files other than build output, such as `target/` or `node_modules/`,
-- a commit that isn't in the pull request,
+- a commit that is nowhere else,
 - an agent that works or waits for you,
-- an automation that is on and runs in it.
+- an [automation](/docs/automations) that is on and runs in it,
+- a dev server or terminal command that still runs,
+- a lock from `git worktree lock`.
 
-The environment on screen stays too.
+The environment on screen stays too. When GitHub can't be asked, so does one whose branch was pushed.
 
 While old environments are removed, Settings › Branches › Delete merged branches, on by default, deletes an environment's local branch with its worktree when its pull request was merged. Squash merges are fine: the branch goes only while its last commit is still in the pull request's last commit, checked again right before it is deleted.
 
-A branch with commits that aren't in the pull request stays. So do the default branch, a branch checked out in another worktree, and the branch of a pull request that was closed without a merge. The remote branch on GitHub is left alone. `arakun server` removes no worktrees, so it deletes no branches.
+A branch with commits that aren't in the pull request stays. So do the default branch, a branch checked out in another worktree, and the branch of a pull request that was closed without a merge. Without a pull request, the branch goes when origin's default branch has all of it, whatever this setting says. The remote branch on GitHub is left alone. `arakun server` removes no worktrees, so it deletes no branches.
+
+Arakun also tidies what removed environments left behind. A folder in `~/arakun-workspaces/<project>` that git doesn't list as a worktree goes when it holds only build output and nothing in it changed for a day.
+
+### Free build output
+
+Settings › Branches › Free build output (Off, 3, 7 or 14 days) deletes the build output of an environment that sat unused that long, and keeps the environment. Build output is what git ignores and a build or package manager makes again, such as `target/`, `node_modules/`, `dist/` and `.venv/`. It is off by default.
+
+The main checkout is never touched. Nor is an environment that is on screen, has an agent that works or waits for you, has an automation that is on, or has a dev server or terminal command that still runs. A folder that holds a committed file stays too.
+
+### Clean up now
+
+Settings › Branches › Clean up now, or **Clean up environments** in the palette, lists every environment of the projects on this computer with its size and the reason it can go or stays:
+
+- **Can be removed:** checked from the start.
+- **Build output only:** the environment stays, but its build output can go. Checked when it was unused for 3 days or more.
+- **Kept:** what stays, and why.
+
+The button says how much space the checked rows free. Arakun checks each one again right before it goes. You can close the dialog while it works: a notice then says what went.
+
+<kbd>↑</kbd> and <kbd>↓</kbd> move in the list, <kbd>Space</kbd> checks a row, <kbd>Enter</kbd> cleans up and <kbd>Esc</kbd> closes.
+
+From a terminal, with Arakun running:
+
+```sh
+arakun clean                     # list what can go, and remove nothing
+arakun clean --yes               # remove it
+arakun clean --yes fix/login     # only this branch, folder name or path
+```
+
+`--yes` also frees the build output of environments unused for 3 days or more, or of those you name. `--no-build-output` leaves it alone. The exit code is 1 when something could not be removed, or one you named was kept.
