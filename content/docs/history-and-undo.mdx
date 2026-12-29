@@ -102,7 +102,7 @@ Everyone who can read the repository can read shared notes. `arakun vcs share of
 
 Arakun says which files of an environment would conflict with its base branch and with each other environment of the repository. Nothing is merged for it, and work that is not committed counts.
 
-An environment's row in the sidebar says "2 conflicts" or "behind its base". Click that to open the **Conflicts** section of the Changes tab, which lists each side with its files.
+An environment's row in the sidebar says "2 conflicts" or "behind its base". Click that to open the **Conflicts** section of the Changes tab, which lists each side with its files. Environments that would conflict in the same files share a row, and those without conflicts share a line. A session that leads a swarm has a row for each.
 
 ```sh
 arakun vcs conflicts                 # this environment against its base and the others
