@@ -160,6 +160,33 @@ h3 {
   color: var(--color-fd-foreground);
 }
 
+/* A page that takes a while to load (src/lib/navigation.ts). It starts late, so a page that
+   is there at once shows no line. */
+[data-loading] body::before {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: 2px;
+  pointer-events: none;
+  content: '';
+  background: var(--color-amber);
+  transform-origin: left;
+  animation: loading 8s cubic-bezier(0, 0.7, 0.2, 1) 150ms both;
+}
+@keyframes loading {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
+
+/* It gets the focus after a click on a link in it, to start a keyboard at its top. */
+#nd-page:focus {
+  outline: none;
+}
+
 .page-title {
   font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
   line-height: 1.1;

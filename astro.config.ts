@@ -20,6 +20,8 @@ export default defineConfig({
   // The pages have no image to resize, and nothing keeps a session.
   adapter: cloudflare({ imageService: 'passthrough' }),
   session: false,
+  // src/lib/navigation.ts fetches pages ahead, and says why Astro's own way can't.
+  prefetch: false,
   // Astro refuses a POST of text without an Origin header, to protect forms. The only POST
   // here is the search, which changes nothing and reads no cookie.
   security: { checkOrigin: false },

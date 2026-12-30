@@ -34,7 +34,7 @@ function DocsLink({
   return inDocs(href) ? (
     <a href={href} {...props} />
   ) : (
-    <a data-astro-prefetch="false" data-astro-reload href={href} {...props} />
+    <a data-astro-reload href={href} {...props} />
   )
 }
 
