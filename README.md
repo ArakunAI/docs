@@ -160,6 +160,18 @@ machines are drawn by the Worker on request. A request for a page goes to the Wo
 (`runWorkerFirst` in `cloudflare.config.ts`), so `src/worker.ts` can answer an agent that
 asks for Markdown. It then serves the file.
 
+### From page to page
+
+Astro's router swaps the page without a full load. `src/lib/navigation.ts` makes that feel
+instant. It fetches a page when the pointer rests on its link, when a finger presses it, and
+when the reader gets near the link to the next page. It keeps the pages in memory for five
+minutes. A visitor who asked the browser to save data only gets what they press.
+
+Astro's own `prefetch` stays off. A page has `Vary: Accept`, for the agents that ask for
+Markdown, and with it the browser can't use what Astro fetched ahead.
+
+### What is shared with the website
+
 The two Workers share the visitor's browser storage. The theme (`theme`) and the answer to
 the cookie banner (`analytics-consent`) come from the website. There is no banner here.
 

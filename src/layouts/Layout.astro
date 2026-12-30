@@ -39,6 +39,9 @@ const icon = (file: string) => `${site.docsPath}/${file}`
     <link href={icon('apple-touch-icon.png')} rel="apple-touch-icon" sizes="180x180">
     <Fragment set:html={structuredData} />
     <ClientRouter />
+    <script>
+      import '../lib/navigation'
+    </script>
   </head>
   <body>
     <slot />
