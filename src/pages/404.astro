@@ -1,0 +1,19 @@
+---
+// A relative path: the browser loads an island by this name, and it would cut one at a #.
+
+import Layout from '#/layouts/Layout.astro'
+import { pageTree } from '#/lib/source'
+import { Docs } from '../components/Docs'
+
+/** What an address the docs don't have gets, with status 404. */
+export const prerender = true
+---
+
+<Layout>
+  <Docs
+    pathname={Astro.url.pathname}
+    transition:persist="docs"
+    tree={await pageTree()}
+    client:load
+  />
+</Layout>

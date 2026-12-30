@@ -11,14 +11,15 @@ import type { Node, Row } from './og-kit.ts'
 import { color, el, H, img, listScene, W } from './og-kit.ts'
 
 /**
- * Draws a link preview card for every page: into the client build as /docs/og/<slug>.png,
+ * Draws a link preview card for every page: into the files of the build as /docs/og/<slug>.png,
  * and on request in dev. The title and description are on the left; the right shows the
  * page in its group, or all the groups for the docs home.
  */
 
 const MAX_ROWS = 7
 const LINE_LENGTH = 120
-const OG_URL = /^\/docs\/og\/(?<slug>[a-z0-9-]+)\.png$/u
+// The dev server takes /docs off the address before a plugin sees it.
+const OG_URL = /^(?:\/docs)?\/og\/(?<slug>[a-z0-9-]+)\.png$/u
 // A sentence ends at . ! or ? before a space, so "claude.ai" stays whole.
 const SENTENCE_END = /(?<=[.!?])\s+/u
 
@@ -215,7 +216,7 @@ export function ogCards(): Plugin {
           .map(async (page) =>
             this.emitFile({
               type: 'asset',
-              fileName: `docs/og/${page.slug}.png`,
+              fileName: `og/${page.slug}.png`,
               source: await draw(page, groups, assets),
             })
           )

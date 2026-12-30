@@ -1,0 +1,46 @@
+---
+import { ClientRouter } from 'astro:transitions'
+import '#/styles.css'
+import { site } from '#/facts'
+import type { PageInfo } from '#/lib/seo'
+import { pageHead } from '#/lib/seo'
+
+interface Props {
+  /** Left out for the 404. */
+  page?: PageInfo
+}
+
+const head = Astro.props.page ? pageHead(Astro.props.page) : undefined
+const title =
+  head?.meta.find((meta) => 'title' in meta)?.title ?? `Page not found · ${site.name} docs`
+const metas = head?.meta.filter((meta) => !('title' in meta)) ?? []
+// The JSON is made safe for a script tag in src/lib/seo.ts.
+const structuredData = head?.scripts
+  .map(({ type, children }) => `<script type="${type}">${children}</script>`)
+  .join('')
+// The page is dark (the class on <html>) until next-themes' script has read the visitor's
+// choice, before the first paint.
+const icon = (file: string) => `${site.docsPath}/${file}`
+---
+
+<html class="dark" lang="en" transition:animate="none">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>{title}</title>
+    {metas.map((meta) => <meta {...meta} />)}
+    <meta content={site.name} property="og:site_name">
+    <meta content="1200" property="og:image:width">
+    <meta content="630" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="#0b0b0b" name="theme-color">
+    {head?.links.map((link) => <link {...link} />)}
+    <link href={icon('favicon.svg')} rel="icon" type="image/svg+xml">
+    <link href={icon('apple-touch-icon.png')} rel="apple-touch-icon" sizes="180x180">
+    <Fragment set:html={structuredData} />
+    <ClientRouter />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

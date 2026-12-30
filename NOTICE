@@ -6,7 +6,9 @@ Commercial licenses are available from the copyright holder.
 
 This product includes software developed by third parties:
 
-- Fumadocs (fumadocs-core, fumadocs-ui, fumadocs-mdx), Copyright Fuma Nama, licensed
+- Astro (astro, @astrojs/react, @astrojs/cloudflare), Copyright Fred K. Schott and the Astro
+  contributors, licensed under MIT.
+- Fumadocs (fumadocs-core, fumadocs-ui, @fumadocs/astro), Copyright Fuma Nama, licensed
   under MIT.
 - Geist and Geist Mono (@fontsource-variable/geist, @fontsource-variable/geist-mono),
   Copyright 2024 The Geist Project Authors, licensed under the SIL Open Font
@@ -16,4 +18,3 @@ This product includes software developed by third parties:
   and MIT.
 - React and React DOM, Copyright Meta Platforms, Inc. and affiliates, licensed
   under MIT.
-- TanStack Router and TanStack Start, Copyright Tanner Linsley, licensed under MIT.

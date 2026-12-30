@@ -11,6 +11,21 @@ export const facts = {
   privacyEmail: 'privacy@arakun.ai',
 } as const
 
+const FACT = /\{\{\s*(?<name>\w+)\s*\}\}/gu
+
+/** The value of a fact. Throws on a name that is not in the list. */
+export function factOf(name: string): string {
+  if (!Object.hasOwn(facts, name)) {
+    throw new Error(
+      `{{${name}}} is not a fact. Use one of: ${Object.keys(facts).join(', ')} (src/facts.ts)`
+    )
+  }
+  return facts[name as keyof typeof facts]
+}
+
+/** A text with every `{{name}}` in it filled in. */
+export const fill = (text: string) => text.replace(FACT, (_, name: string) => factOf(name))
+
 /** Where the site lives and what it links to. */
 export const site = {
   name: 'Arakun',

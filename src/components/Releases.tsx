@@ -1,4 +1,3 @@
-import { Link } from '@tanstack/react-router'
 import type { TOCItemType } from 'fumadocs-core/toc'
 import { Heading } from 'fumadocs-ui/components/heading'
 import type { CategoryId } from '#/changelog/areas'
@@ -6,6 +5,7 @@ import { categories } from '#/changelog/areas'
 import type { Release, Week } from '#/changelog/changelog'
 import { byWeek, countByCategory, filterReleases, versionOf } from '#/changelog/changelog'
 import { site } from '#/facts'
+import { docPath } from '#/lib/paths'
 
 const day = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
 const shortDay = new Intl.DateTimeFormat('en-US', {
@@ -13,6 +13,8 @@ const shortDay = new Intl.DateTimeFormat('en-US', {
   day: 'numeric',
   timeZone: 'UTC',
 })
+
+const CHANGELOG = docPath('changelog')
 
 const weekId = ({ start }: Week) => (start ? `week-${start}` : 'earlier')
 const weekLabel = ({ start }: Week) =>
@@ -29,35 +31,26 @@ export const releasesToc = (releases: Release[], area?: CategoryId): TOCItemType
   ])
 
 /**
- * Links, not buttons: each one is the address of the filtered page, so it works before
- * JavaScript loads and can be shared. An area without changes is left out.
+ * Links, not buttons: each one is the address of the filtered page, so it works without
+ * JavaScript and can be shared. An area without changes is left out.
  */
 function AreaFilter({ releases, area }: { releases: Release[]; area?: CategoryId }) {
   const counts = countByCategory(releases)
   const chips = categories.filter(({ id }) => counts.has(id))
   return (
     <nav aria-label="Filter by area" className="area-filter not-prose">
-      <Link
-        activeOptions={{ exact: true }}
-        aria-current={area ? undefined : 'page'}
-        className="area-chip"
-        resetScroll={false}
-        search={{}}
-        to="/docs/changelog"
-      >
+      <a aria-current={area ? undefined : 'page'} className="area-chip" href={CHANGELOG}>
         All
-      </Link>
+      </a>
       {chips.map(({ id, label }) => (
-        <Link
+        <a
           aria-current={area === id ? 'page' : undefined}
           className="area-chip"
+          href={`${CHANGELOG}?area=${id}`}
           key={id}
-          resetScroll={false}
-          search={{ area: id }}
-          to="/docs/changelog"
         >
           {label} <span className="count">{counts.get(id)}</span>
-        </Link>
+        </a>
       ))}
     </nav>
   )

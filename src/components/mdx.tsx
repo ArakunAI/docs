@@ -2,6 +2,7 @@ import Link from 'fumadocs-core/link'
 import { Accordion, Accordions } from 'fumadocs-ui/components/accordion'
 import { Step, Steps } from 'fumadocs-ui/components/steps'
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { DocsBody } from 'fumadocs-ui/layouts/notebook/page'
 import defaultMdxComponents from 'fumadocs-ui/mdx'
 import type { MDXComponents } from 'mdx/types'
 import type { ComponentProps } from 'react'
@@ -19,10 +20,10 @@ const OpenAccordions = (props: ComponentProps<typeof Accordions>) => (
 )
 
 /**
- * What a page can use without an import. vite/content.ts has the same list, with the
- * Markdown each one turns into.
+ * What a page can use without an import (astro.config.ts names this file). vite/content.ts
+ * has the same list, with the Markdown each one turns into.
  */
-export const mdxComponents = {
+const mdxComponents = {
   ...defaultMdxComponents,
   a: PageLink,
   Accordion,
@@ -32,8 +33,9 @@ export const mdxComponents = {
   Steps,
   Tab,
   Tabs,
+  // Around the whole page: the text styles only reach what is directly inside this element.
+  wrapper: DocsBody,
 } satisfies MDXComponents
 
-declare global {
-  type MDXProvidedComponents = typeof mdxComponents
-}
+// The Fumadocs integration draws every page with this file's default export.
+export default mdxComponents

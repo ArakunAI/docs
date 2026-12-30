@@ -1,0 +1,46 @@
+---
+import { isCategory } from '#/changelog/areas'
+import { listReleases } from '#/changelog/releases'
+import { Releases, releasesToc } from '#/components/Releases'
+import Layout from '#/layouts/Layout.astro'
+import { pageInfo, pageTree, source } from '#/lib/source'
+// A relative path: the browser loads an island by this name, and it would cut one at a #.
+import { Docs } from '../components/Docs'
+
+/**
+ * content/docs/changelog.mdx, with the app's releases under it. Drawn on request, so a new
+ * release shows without a deploy.
+ */
+export const prerender = false
+
+const page = source.getPage(['changelog'])
+if (!page) {
+  throw new Error('content/docs/changelog.mdx is missing')
+}
+// `?area=github` filters the page. Anything else in it is ignored.
+const asked = Astro.url.searchParams.get('area')
+const area = isCategory(asked) ? asked : undefined
+const [{ body: Content, toc }, releases, tree] = await Promise.all([
+  page.data.load(),
+  listReleases(),
+  pageTree(),
+])
+const info = pageInfo(page)
+// Astro leaves the charset out for a page drawn on request.
+Astro.response.headers.set('content-type', 'text/html; charset=utf-8')
+---
+
+<Layout page={info}>
+  <Docs
+    page={info}
+    pathname={Astro.url.pathname}
+    toc={[...toc, ...releasesToc(releases, area)]}
+    transition:persist="docs"
+    tree={tree}
+    client:load
+  >
+    <Content />
+    <!-- The page's text has this class from src/components/mdx.tsx. -->
+    <div class="prose mt-8"><Releases area={area} releases={releases} /></div>
+  </Docs>
+</Layout>
