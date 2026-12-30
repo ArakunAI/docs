@@ -2,6 +2,7 @@ import { navigate } from 'astro:transitions/client'
 import type { SerializedPageTree } from 'fumadocs-core/source/client'
 import { useFumadocsLoader } from 'fumadocs-core/source/client'
 import type { TOCItemType } from 'fumadocs-core/toc'
+import { buttonVariants } from 'fumadocs-ui/components/ui/button'
 import { DocsLayout } from 'fumadocs-ui/layouts/notebook'
 import { DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/notebook/page'
 import type { LinkItemType } from 'fumadocs-ui/layouts/shared'
@@ -14,7 +15,6 @@ import { docPath, inDocs } from '#/lib/paths'
 import type { PageInfo } from '#/lib/seo'
 import { NotFoundText } from './NotFound'
 import { PageHelp } from './PageHelp'
-import { Raccoon } from './Raccoon'
 
 // Its own file, loaded after the page: most visits never search.
 const SearchDialog = lazy(async () => ({
@@ -48,8 +48,21 @@ const websiteLink = (text: string, path: string): LinkItemType => ({
 const links: LinkItemType[] = [
   websiteLink('Features', '/features'),
   { text: 'Changelog', url: docPath('changelog') },
-  websiteLink('Download', '/download'),
   websiteLink('Help', '/help'),
+  // A button in the header, like on the website, and a plain link in the phone's menu.
+  { ...websiteLink('Download', '/download'), on: 'menu' },
+  {
+    type: 'custom',
+    on: 'nav',
+    children: (
+      <a
+        className={buttonVariants({ variant: 'outline', className: 'px-3' })}
+        href={`${site.url}/download`}
+      >
+        Download
+      </a>
+    ),
+  },
 ]
 
 export interface DocsProps {
@@ -57,7 +70,7 @@ export interface DocsProps {
   children?: ReactNode
   /** Left out for the 404. */
   page?: PageInfo
-  /** `Astro.url.pathname`: the sidebar lights the page it names. */
+  /** The page's address, without .html: the sidebar lights the page it names. */
   pathname: string
   toc?: TOCItemType[]
   tree: SerializedPageTree
@@ -94,6 +107,11 @@ export function Docs({ children, page, pathname, toc = [], tree }: DocsProps) {
         nav={{
           mode: 'top',
           url: site.url,
+          children: (
+            <a className="nav-docs" href={site.docsPath}>
+              Docs
+            </a>
+          ),
           title: (
             <>
               <img alt="" height={28} src={`${site.docsPath}/app-icon.svg`} width={28} />
@@ -108,13 +126,18 @@ export function Docs({ children, page, pathname, toc = [], tree }: DocsProps) {
         {page ? (
           <DocsPage
             breadcrumb={{ enabled: false }}
+            className={isHome ? 'home' : undefined}
             // The home is a page of links, so a list of its headings adds nothing.
+            footer={{ className: 'page-nav' }}
+            full={isHome}
             tableOfContent={{ enabled: !isHome }}
             toc={isHome ? [] : toc}
           >
-            {isHome ? <Raccoon /> : <p className="mono-label">{page.group}</p>}
-            <DocsTitle>{page.title}</DocsTitle>
-            {isHome ? null : <DocsDescription>{page.description}</DocsDescription>}
+            {isHome ? null : <p className="mono-label">{page.group}</p>}
+            <DocsTitle className="page-title">{page.title}</DocsTitle>
+            {isHome ? null : (
+              <DocsDescription className="page-lead">{page.description}</DocsDescription>
+            )}
             <div className="flex-1">{children}</div>
             <PageHelp path={docPath(page.slug)} />
           </DocsPage>

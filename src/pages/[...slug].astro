@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro'
 import Layout from '#/layouts/Layout.astro'
+import { docPath } from '#/lib/paths'
 import { pageInfo, pageTree, source } from '#/lib/source'
 // A relative path: the browser loads an island by this name, and it would cut one at a #.
 import { Docs } from '../components/Docs'
@@ -24,12 +25,14 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>
 const { page } = Astro.props
 const { body: Content, toc } = await page.data.load()
 const info = pageInfo(page)
+// Not Astro.url: in a build that is the file, /docs/install.html, which the sidebar and the
+// links to the next page don't know.
 ---
 
 <Layout page={info}>
   <Docs
     page={info}
-    pathname={Astro.url.pathname}
+    pathname={docPath(info.slug)}
     toc={toc}
     transition:persist="docs"
     tree={await pageTree()}

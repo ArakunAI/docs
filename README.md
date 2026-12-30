@@ -68,15 +68,15 @@ link to them.
 
 These need no import. Leave a blank line around Markdown inside a component.
 
-| Component                                                      | Use it for                                                                               |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `<Callout type="info">`                                        | A note. Also `idea` (a tip), `warn`, `error` (danger) and `success`. `title` is optional |
-| `<Steps>` with `<Step>`                                        | Steps in order. Start each step with its name in bold, on its own line                   |
-| `<Tabs items={['Linux', 'macOS']}>` with `<Tab value="Linux">` | The same thing for different systems                                                     |
-| `<Cards>` with `<Card title="…" href="/docs/…">`               | Links to other pages. `icon={<Brain />}` needs an import from `lucide-react`             |
-| `<Accordions>` with `<Accordion title="…">`                    | Details few readers need                                                                 |
-| `<Screenshot name="app" alt="…" />`                            | A screenshot of the app, in both themes                                                  |
-| `<kbd>`                                                        | A key                                                                                    |
+| Component                                                      | Use it for                                                                                                                                                              |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<Callout type="info">`                                        | A note. Also `idea` (a tip), `warn`, `error` (danger) and `success`. `title` is optional                                                                                |
+| `<Steps>` with `<Step>`                                        | Steps in order. Start each step with its name in bold, on its own line                                                                                                  |
+| `<Tabs items={['Linux', 'macOS']}>` with `<Tab value="Linux">` | The same thing for different systems                                                                                                                                    |
+| `<Cards>` with `<Card title="…" href="/docs/…">`               | Links to other pages. `icon={<Brain />}` needs an import from `lucide-react`. An agent has its logo: `icon={<AgentLogo name="codex" />}`, from `#/components/AgentLogo` |
+| `<Accordions>` with `<Accordion title="…">`                    | Details few readers need                                                                                                                                                |
+| `<Screenshot name="app" alt="…" />`                            | A screenshot of the app, in both themes. With `mascot`, the raccoon looks over its top edge                                                                             |
+| `<kbd>`                                                        | A key                                                                                                                                                                   |
 
 Code blocks next to each other become tabs when each has a `tab`:
 

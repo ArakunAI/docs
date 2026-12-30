@@ -4,6 +4,27 @@ sidebarTitle: Overview
 description: The native app for Claude Code. No Electron. Each agent works on its own git worktree, and you review what it did before it ships.
 ---
 
+import {
+  BellRing,
+  Blocks,
+  Box,
+  CalendarClock,
+  CircleCheck,
+  Cloud,
+  Download,
+  FileDiff,
+  GitPullRequest,
+  MessageSquarePlus,
+  Network,
+  PanelRight,
+  ScrollText,
+  Server,
+  Smartphone,
+  Terminal,
+  Undo2,
+} from 'lucide-react'
+import { AgentLogo } from '#/components/AgentLogo'
+
 Claude Code, Codex, Grok Build, Devin and other coding agents side by side in one native window. Each task gets its own git worktree, and you read what changed before it ships.
 
 ```sh tab="macOS and Linux"
@@ -16,30 +37,30 @@ irm {{installUrl}}.ps1 | iex
 
 These docs are for v{{version}}. See what changed in the [changelog](/docs/changelog).
 
-<Screenshot name="app" alt="The Arakun window: projects on the left, an agent session in the middle, its changes on the right." />
+<Screenshot mascot name="app" alt="The Arakun window: projects on the left, an agent session in the middle, its changes on the right." />
 
 ## Get started
 
 <Cards>
-  <Card title="Install Arakun" href="/docs/install">
+  <Card title="Install Arakun" href="/docs/install" icon={<Download />}>
     One line in a terminal, on macOS, Linux or Windows.
   </Card>
-  <Card title="Start a session" href="/docs/start-a-session">
+  <Card title="Start a session" href="/docs/start-a-session" icon={<MessageSquarePlus />}>
     Add a project, pick an agent and write the task.
   </Card>
-  <Card title="Review the work" href="/docs/review-the-work">
+  <Card title="Review the work" href="/docs/review-the-work" icon={<FileDiff />}>
     Read each turn's diff, then commit and open a pull request.
   </Card>
-  <Card title="Undo what an agent did" href="/docs/history-and-undo">
+  <Card title="Undo what an agent did" href="/docs/history-and-undo" icon={<Undo2 />}>
     Take back any turn, commit or reset, and see conflicts early.
   </Card>
-  <Card title="Lead a swarm" href="/docs/swarms">
+  <Card title="Lead a swarm" href="/docs/swarms" icon={<Network />}>
     One session splits a goal and starts a worker for each part.
   </Card>
-  <Card title="Automate work" href="/docs/automations">
+  <Card title="Automate work" href="/docs/automations" icon={<CalendarClock />}>
     Start an agent on a schedule, or when checks fail.
   </Card>
-  <Card title="Work with pull requests" href="/docs/github">
+  <Card title="Work with pull requests" href="/docs/github" icon={<GitPullRequest />}>
     The queue, the checks, and handing fixes back to an agent.
   </Card>
 </Cards>
@@ -47,31 +68,31 @@ These docs are for v{{version}}. See what changed in the [changelog](/docs/chang
 ## Agents
 
 <Cards>
-  <Card title="Claude Code" href="/docs/claude-code">
+  <Card title="Claude Code" href="/docs/claude-code" icon={<AgentLogo name="claude" />}>
     Runs through the ACP adapter. No claude CLI needed.
   </Card>
-  <Card title="Codex" href="/docs/codex">
+  <Card title="Codex" href="/docs/codex" icon={<AgentLogo name="codex" />}>
     With your ChatGPT plan or an API key.
   </Card>
-  <Card title="Droid" href="/docs/droid">
+  <Card title="Droid" href="/docs/droid" icon={<AgentLogo name="droid" />}>
     Factory's droid CLI, with your Factory plan's limits.
   </Card>
-  <Card title="OpenCode" href="/docs/opencode">
+  <Card title="OpenCode" href="/docs/opencode" icon={<AgentLogo name="opencode" />}>
     The opencode CLI, with OpenCode Go or another provider.
   </Card>
-  <Card title="Devin" href="/docs/devin">
+  <Card title="Devin" href="/docs/devin" icon={<AgentLogo name="devin" />}>
     Cognition's devin CLI, with your plan's quota.
   </Card>
-  <Card title="Grok Build" href="/docs/cursor">
+  <Card title="Grok Build" href="/docs/cursor" icon={<AgentLogo name="grok" />}>
     The grok CLI from xAI, formerly Cursor, with an account or an xAI key.
   </Card>
-  <Card title="Antigravity" href="/docs/antigravity">
+  <Card title="Antigravity" href="/docs/antigravity" icon={<AgentLogo name="antigravity" />}>
     Google's agy CLI, signed in with Google or a Gemini key.
   </Card>
-  <Card title="Workers AI" href="/docs/workers-ai">
+  <Card title="Workers AI" href="/docs/workers-ai" icon={<Cloud />}>
     Cloudflare's models, with nothing to install.
   </Card>
-  <Card title="ACP registry" href="/docs/acp-registry-agents">
+  <Card title="ACP registry" href="/docs/acp-registry-agents" icon={<Blocks />}>
     Gemini CLI, GitHub Copilot, Qwen Code and other npx agents.
   </Card>
 </Cards>
@@ -79,16 +100,16 @@ These docs are for v{{version}}. See what changed in the [changelog](/docs/chang
 ## The arakun command
 
 <Cards>
-  <Card title="How the command works" href="/docs/the-arakun-command">
+  <Card title="How the command works" href="/docs/the-arakun-command" icon={<Terminal />}>
     What an agent can do with the window it runs in.
   </Card>
-  <Card title="Open pages and files" href="/docs/open-pages-and-files">
+  <Card title="Open pages and files" href="/docs/open-pages-and-files" icon={<PanelRight />}>
     Show a dev server or a file beside the chat.
   </Card>
-  <Card title="Read a terminal" href="/docs/read-a-terminal">
+  <Card title="Read a terminal" href="/docs/read-a-terminal" icon={<ScrollText />}>
     Start a server, wait until it is up, read its errors.
   </Card>
-  <Card title="Run the project check" href="/docs/run-the-project-check">
+  <Card title="Run the project check" href="/docs/run-the-project-check" icon={<CircleCheck />}>
     One command after each turn that edits files.
   </Card>
 </Cards>
@@ -96,16 +117,16 @@ These docs are for v{{version}}. See what changed in the [changelog](/docs/chang
 ## Away from the desk
 
 <Cards>
-  <Card title="Dynamic island" href="/docs/dynamic-island">
+  <Card title="Dynamic island" href="/docs/dynamic-island" icon={<BellRing />}>
     See which agent needs you without switching windows.
   </Card>
-  <Card title="Phone remote" href="/docs/phone-remote">
+  <Card title="Phone remote" href="/docs/phone-remote" icon={<Smartphone />}>
     Answer an agent from your phone.
   </Card>
-  <Card title="Headless agents" href="/docs/headless-agents">
+  <Card title="Headless agents" href="/docs/headless-agents" icon={<Box />}>
     Agents that run in a sandbox with no window.
   </Card>
-  <Card title="Server" href="/docs/server">
+  <Card title="Server" href="/docs/server" icon={<Server />}>
     Run agents on another machine and drive them from here.
   </Card>
 </Cards>
