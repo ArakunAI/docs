@@ -21,7 +21,7 @@ export function NotFoundText() {
     <div className="not-found">
       <Raccoon />
       <p className="mono-label">404</p>
-      <h1 className="text-3xl font-semibold">This page does not exist</h1>
+      <h1 className="page-title font-semibold">This page does not exist</h1>
       <p className="text-fd-muted-foreground">
         It may have moved, or the link has a typo. Search the docs, or start with one of these.
       </p>

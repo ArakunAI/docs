@@ -1,5 +1,7 @@
 import Link from 'fumadocs-core/link'
 import { Accordion, Accordions } from 'fumadocs-ui/components/accordion'
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Card, Cards } from 'fumadocs-ui/components/card'
 import { Step, Steps } from 'fumadocs-ui/components/steps'
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
 import { DocsBody } from 'fumadocs-ui/layouts/notebook/page'
@@ -19,6 +21,13 @@ const OpenAccordions = (props: ComponentProps<typeof Accordions>) => (
   <Accordions multiple {...props} />
 )
 
+// The class names are for src/styles.css. Fumadocs' own markup has none to hold on to.
+const StyledCallout = (props: ComponentProps<typeof Callout>) => (
+  <Callout className="callout" {...props} />
+)
+const StyledCards = (props: ComponentProps<typeof Cards>) => <Cards className="cards" {...props} />
+const StyledCard = (props: ComponentProps<typeof Card>) => <Card className="card" {...props} />
+
 /**
  * What a page can use without an import (astro.config.ts names this file). vite/content.ts
  * has the same list, with the Markdown each one turns into.
@@ -28,6 +37,9 @@ const mdxComponents = {
   a: PageLink,
   Accordion,
   Accordions: OpenAccordions,
+  Callout: StyledCallout,
+  Card: StyledCard,
+  Cards: StyledCards,
   Screenshot,
   Step,
   Steps,

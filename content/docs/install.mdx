@@ -3,6 +3,9 @@ title: Install Arakun
 description: Install Arakun on macOS, Linux or Windows with one line in a terminal, pick a version, keep it up to date, and see what Linux needs.
 ---
 
+import { Blocks, Cloud } from 'lucide-react'
+import { AgentLogo } from '#/components/AgentLogo'
+
 Arakun installs with one line in a terminal and updates itself after that. Install it, add the agents you want to use, then [start a session](/docs/start-a-session).
 
 ## Run the installer
@@ -125,31 +128,31 @@ Behind a company proxy with its own certificate, add that certificate to the sys
 Arakun does not bundle the agents. Install the ones you want to use. The first launch checks which ones are there. Each agent's page says what it needs and how to sign in.
 
 <Cards>
-  <Card title="Claude Code" href="/docs/claude-code">
+  <Card title="Claude Code" href="/docs/claude-code" icon={<AgentLogo name="claude" />}>
     Your claude.ai plan or an API key, through the ACP adapter.
   </Card>
-  <Card title="Codex" href="/docs/codex">
+  <Card title="Codex" href="/docs/codex" icon={<AgentLogo name="codex" />}>
     OpenAI's Codex, signed in with your ChatGPT plan or an API key.
   </Card>
-  <Card title="Droid" href="/docs/droid">
+  <Card title="Droid" href="/docs/droid" icon={<AgentLogo name="droid" />}>
     Factory's droid CLI, with your Factory plan.
   </Card>
-  <Card title="OpenCode" href="/docs/opencode">
+  <Card title="OpenCode" href="/docs/opencode" icon={<AgentLogo name="opencode" />}>
     The opencode CLI, with OpenCode Go or another provider.
   </Card>
-  <Card title="Devin" href="/docs/devin">
+  <Card title="Devin" href="/docs/devin" icon={<AgentLogo name="devin" />}>
     Cognition's devin CLI, with your Devin account or a Windsurf key.
   </Card>
-  <Card title="Grok Build" href="/docs/cursor">
+  <Card title="Grok Build" href="/docs/cursor" icon={<AgentLogo name="grok" />}>
     The grok CLI from xAI, formerly Cursor, with your Grok Build account or an xAI API key.
   </Card>
-  <Card title="Antigravity" href="/docs/antigravity">
+  <Card title="Antigravity" href="/docs/antigravity" icon={<AgentLogo name="antigravity" />}>
     Google's agy CLI, with your Google account or a Gemini key.
   </Card>
-  <Card title="Workers AI" href="/docs/workers-ai">
+  <Card title="Workers AI" href="/docs/workers-ai" icon={<Cloud />}>
     Cloudflare's models with an API token. Nothing to install.
   </Card>
-  <Card title="ACP registry" href="/docs/acp-registry-agents">
+  <Card title="ACP registry" href="/docs/acp-registry-agents" icon={<Blocks />}>
     Gemini CLI, GitHub Copilot, Qwen Code and other npx agents, with Node.js.
   </Card>
 </Cards>

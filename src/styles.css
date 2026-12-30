@@ -26,6 +26,13 @@
   --color-fd-accent: #ececec;
   --color-fd-accent-foreground: #0b0b0b;
   --color-fd-ring: #995c00;
+
+  /* Not Fumadocs' names: a line that has to stand out, the brand's amber for a mark that
+     is not text, the ground of code, and the shadow under a screenshot. */
+  --color-line-strong: #d4d4d4;
+  --color-amber: #ffb547;
+  --color-code: #f7f7f7;
+  --shadow-shot: 0 2px 6px rgb(11 11 11 / 4%), 0 32px 72px -28px rgb(11 11 11 / 22%);
 }
 
 .dark {
@@ -45,6 +52,9 @@
   --color-fd-accent: #1f1f1f;
   --color-fd-accent-foreground: #f2f2f2;
   --color-fd-ring: #ffb547;
+  --color-line-strong: #2b2b2b;
+  --color-code: #050505;
+  --shadow-shot: 0 32px 80px -24px rgb(0 0 0 / 70%), 0 0 0 1px rgb(255 255 255 / 3%);
   --color-fd-info: #86a6f2;
   --color-fd-idea: #ffb547;
   --color-fd-warning: #d29922;
@@ -77,6 +87,14 @@ h2,
 h3 {
   letter-spacing: -0.02em;
 }
+/* Headings wrap into lines of about the same length, so none ends on a single word. */
+@supports (text-wrap: balance) {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
 
 /* In the base layer, so Fumadocs' parts that draw their own focus ring keep it. */
 @layer base {
@@ -94,17 +112,220 @@ h3 {
   letter-spacing: 0.08em;
 }
 
+/* The header: "Docs" beside the website's name, each a link to its own home. */
+.nav-docs {
+  padding-inline-start: 10px;
+  margin-inline-start: 10px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-fd-muted-foreground);
+  border-inline-start: 1px solid var(--color-line-strong);
+}
+.nav-docs:hover {
+  color: var(--color-fd-foreground);
+}
+:where(#nd-subnav) a[data-active='true'] {
+  color: var(--color-fd-foreground);
+}
+
+/* The sidebar. The page you are on is a raised row with an amber dot, like the website's
+   menu. Amber text on an amber ground was harder to read. */
+:where(#nd-sidebar) a[data-active] {
+  padding-block: 6px;
+}
+:where(#nd-sidebar, #nd-sidebar-mobile) a[data-active='true'] {
+  font-weight: 500;
+  color: var(--color-fd-foreground);
+  background: var(--color-fd-accent);
+}
+:where(#nd-sidebar, #nd-sidebar-mobile) a[data-active='true']::after {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-inline: auto 6px;
+  content: '';
+  background: var(--color-amber);
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-amber) 25%, transparent);
+}
+:where(#nd-sidebar, #nd-sidebar-mobile) p {
+  font-weight: 600;
+}
+:where(#nd-sidebar, #nd-sidebar-mobile) p svg {
+  color: var(--color-fd-muted-foreground);
+}
+
+/* "On this page": the line is amber, the text is not. */
+:where(#nd-toc) a[data-active='true'] {
+  color: var(--color-fd-foreground);
+}
+
+.page-title {
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.page-lead {
+  max-width: 44rem;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+/* The docs home starts like the website's: a large title, a lead and the install command,
+   then the app. */
+.home .page-title {
+  font-size: clamp(2.5rem, 1.7rem + 3.4vw, 4rem);
+  line-height: 1.05;
+}
+.home .prose > p:first-child {
+  max-width: 40rem;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--color-fd-muted-foreground);
+}
+.home .prose > p:first-child + div {
+  max-width: 34rem;
+}
+.home .prose > p:first-child + div + p {
+  font-size: 0.875rem;
+  color: var(--color-fd-muted-foreground);
+}
+
+.prose h2 {
+  margin-top: 3.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.625rem;
+  line-height: 1.25;
+}
+.prose > h2:where(:first-child) {
+  margin-top: 0;
+}
+
+.card {
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+/* The icon stands beside the text, without the small box Fumadocs puts it in. */
+.card:where(:has(> h3:nth-child(2))) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  align-content: start;
+}
+.card:where(:has(> h3:nth-child(2))) > :first-child {
+  grid-row: 1 / span 2;
+  padding: 1px 0 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.card:where(:has(> h3:nth-child(2))) > :first-child svg {
+  width: 18px;
+  height: 18px;
+  transition: color 0.2s;
+}
+
+/* Cards. Fumadocs draws them two in a row. Three in a row where that leaves no gap: any
+   multiple of three, and seven as three and four. */
+.cards {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.cards > .card {
+  grid-column: span 3;
+}
+@container (width < 32rem) {
+  .cards > .card {
+    grid-column: 1 / -1;
+  }
+}
+@container (width >= 44rem) {
+  .cards > .card:first-child:nth-last-child(3n),
+  .cards > .card:nth-last-child(7):first-child,
+  .cards > .card:first-child:nth-last-child(3n) ~ .card,
+  .cards > .card:nth-last-child(7):first-child + .card,
+  .cards > .card:nth-last-child(7):first-child + .card + .card {
+    grid-column: span 2;
+  }
+}
+a.card:hover {
+  background: var(--color-fd-accent);
+  border-color: var(--color-line-strong);
+}
+a.card:hover > :first-child svg {
+  color: var(--color-fd-primary);
+}
+
 /* A step starts with its name in bold (see "Components" in README.md). */
 .fd-step > p:first-child > strong {
   font-size: 1.0625rem;
   font-weight: 600;
 }
+.fd-step::before {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  border: 1px solid var(--color-line-strong);
+}
+
+/* A note is a tint of its own color. */
+.callout {
+  gap: 12px;
+  padding: 14px 16px;
+  line-height: 1.7;
+  background: color-mix(in oklab, var(--callout-color) 6%, var(--color-fd-background));
+  border-color: color-mix(in oklab, var(--callout-color) 28%, var(--color-fd-background));
+}
+.callout > [role='none'] {
+  display: none;
+}
 
 .screenshot {
   width: 100%;
   height: auto;
-  border: 1px solid var(--color-fd-border);
+  border: 1px solid var(--color-line-strong);
   border-radius: 12px;
+  box-shadow: var(--shadow-shot);
+}
+
+/* The raccoon looks over the window's top edge, which hides its chin. */
+.mascot-shot {
+  position: relative;
+  margin-block: 72px 32px;
+}
+.mascot-shot > .screenshot {
+  position: relative;
+  margin-block: 0;
+}
+.mascot-shot > .mascot {
+  position: absolute;
+  inset-inline-end: clamp(24px, 8%, 96px);
+  bottom: calc(100% - 14px);
+  margin: 0;
+  animation: peek 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@media (width < 640px) {
+  .mascot-shot {
+    margin-top: 56px;
+  }
+  .mascot-shot > .mascot {
+    bottom: calc(100% - 10px);
+    width: 64px;
+    height: auto;
+  }
+}
+@keyframes peek {
+  from {
+    transform: translateY(80%);
+  }
+}
+
+.page-nav > a {
+  border-radius: 12px;
+}
+.page-nav > a:where(:hover) {
+  background: var(--color-fd-accent);
+  border-color: var(--color-line-strong);
 }
 
 .page-help {
@@ -114,6 +335,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   padding-block: 24px;
+  margin-top: 32px;
   border-top: 1px solid var(--color-fd-border);
 }
 
@@ -123,6 +345,15 @@ h3 {
   gap: 16px;
   align-items: flex-start;
   max-width: 640px;
+}
+
+/* The website's button: bright amber in both themes, with dark text. */
+.not-found button {
+  color: #151515;
+  background: var(--color-amber);
+}
+.not-found button:hover {
+  background: color-mix(in oklab, var(--color-amber) 85%, var(--color-fd-foreground));
 }
 
 /* An address outside /docs/ has no layout around it. */
@@ -137,7 +368,59 @@ h3 {
   text-underline-offset: 4px;
 }
 
-/* Under a release's name: its date, and where it is on GitHub. */
+/* The changelog: the week is a label, and each release has its date beside it. */
+.releases {
+  container-type: inline-size;
+}
+.releases h2 {
+  margin-block: 3rem 1rem;
+  font-size: 1rem;
+  color: var(--color-fd-muted-foreground);
+  letter-spacing: 0;
+}
+.release {
+  padding-block: 28px;
+  border-top: 1px solid var(--color-fd-border);
+}
+.release h3 {
+  margin-top: 0;
+  line-height: 1.4;
+}
+.release-tag {
+  padding: 2px 8px;
+  margin-inline-end: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  vertical-align: 2px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  background: var(--color-fd-muted);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+}
+@container (width >= 44rem) {
+  .release {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    column-gap: 24px;
+  }
+  .release > * {
+    grid-column: 2;
+  }
+  .release > .release-meta {
+    flex-direction: column;
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    align-items: flex-start;
+    margin-block: 3px 0;
+  }
+  .release > :last-child {
+    margin-block: 0;
+  }
+}
+
+/* A release's date, and where it is on GitHub. */
 .release-meta {
   display: flex;
   flex-wrap: wrap;
@@ -174,8 +457,10 @@ h3 {
   background: var(--color-fd-accent);
 }
 .area-chip[aria-current] {
-  color: var(--color-fd-primary);
-  border-color: var(--color-fd-primary);
+  font-weight: 500;
+  color: var(--color-fd-foreground);
+  background: var(--color-fd-accent);
+  border-color: var(--color-line-strong);
 }
 .area-chip .count {
   font-variant-numeric: tabular-nums;
@@ -195,10 +480,54 @@ h3 {
   }
 }
 
+.shiki.shiki {
+  background: var(--color-code);
+}
+
+/* A quieter line than Fumadocs', so a paragraph with five links still reads as text. */
+.prose a:where(:not([data-card], .not-prose *)) {
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, var(--color-fd-primary) 55%, transparent);
+  transition: text-decoration-color 0.2s;
+}
+.prose a:where(:not([data-card], .not-prose *)):where(:hover) {
+  text-decoration-color: var(--color-fd-primary);
+  opacity: 1;
+}
+
+/* Code that wraps keeps its box on every line. */
+@supports (box-decoration-break: clone) or (-webkit-box-decoration-break: clone) {
+  .prose :not(pre) > code {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
+
+/* Rows with a line between them. Fumadocs also draws the columns, on a gray ground. */
+.prose table {
+  background: none;
+}
+.prose :is(th, td) {
+  padding: 10px;
+  border-inline-start: 0;
+}
+.prose td {
+  vertical-align: top;
+}
+.prose th {
+  font-size: 0.8125rem;
+  background: var(--color-fd-card);
+}
+
 /* Fumadocs draws keys in the accent color. A page of shortcuts would be all amber. */
 .prose kbd {
-  border-color: var(--color-fd-border);
-  box-shadow: 0 1px 0 var(--color-fd-border);
+  padding: 2px 6px;
+  font-size: 0.8125em;
+  white-space: nowrap;
+  background: var(--color-fd-card);
+  border: 1px solid var(--color-line-strong);
+  border-bottom-width: 2px;
+  box-shadow: none;
 }
 
 /* Not zero: a menu waits for the end of its animation before it leaves the page. */

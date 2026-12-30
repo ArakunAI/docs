@@ -59,10 +59,10 @@ function AreaFilter({ releases, area }: { releases: Release[]; area?: CategoryId
 function ReleaseEntry({ release }: { release: Release }) {
   const { note, prerelease, publishedAt, tag, url } = release
   return (
-    <article>
+    <article className="release">
       {/* The tag is the address: links to a release end in #v0.51.0. */}
       <Heading as="h3" id={tag}>
-        <span className="me-1 font-mono">{tag}</span>
+        <span className="release-tag">{tag}</span>
         {note ? ` ${note.title}` : null}
       </Heading>
       <p className="release-meta not-prose">
