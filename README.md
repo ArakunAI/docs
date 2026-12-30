@@ -2,7 +2,8 @@
 
 The documentation of [Arakun](https://github.com/ArakunAI/arakun), at
 [arakun.ai/docs](https://arakun.ai/docs). It is built with
-[Fumadocs](https://fumadocs.dev) on TanStack Start, and runs as a Cloudflare Worker.
+[Fumadocs](https://fumadocs.dev) on [Astro](https://astro.build), and runs as a Cloudflare
+Worker.
 
 ## Run it
 
@@ -13,29 +14,30 @@ pnpm install
 pnpm dev          # http://localhost:3000/docs
 ```
 
-| Command                  | What it does                                      |
-| ------------------------ | ------------------------------------------------- |
-| `pnpm dev`               | The site with live reload, in the Workers runtime |
-| `pnpm typecheck`         | Makes the Worker's types, then runs TypeScript    |
-| `pnpm check`             | Lint and format. `pnpm fix` fixes most findings   |
-| `pnpm test`              | Unit tests, and the checks on every page          |
-| `pnpm build`             | The production build                              |
-| `pnpm smoke`             | Loads every page and file from the last build     |
-| `pnpm exec vite preview` | Runs the last build on your machine               |
+| Command                   | What it does                                      |
+| ------------------------- | ------------------------------------------------- |
+| `pnpm dev`                | The site with live reload, in the Workers runtime |
+| `pnpm typecheck`          | Makes the Worker's types, then runs TypeScript    |
+| `pnpm check`              | Lint and format. `pnpm fix` fixes most findings   |
+| `pnpm test`               | Unit tests, and the checks on every page          |
+| `pnpm build`              | The production build                              |
+| `pnpm smoke`              | Loads every page and file from the last build     |
+| `pnpm exec astro preview` | Runs the last build on your machine               |
 
 ## Where things are
 
-| Path                  | What it holds                                                     |
-| --------------------- | ----------------------------------------------------------------- |
-| `content/docs/`       | The pages, and `meta.json` with the sidebar                       |
-| `public/docs/images/` | The images                                                        |
-| `src/facts.ts`        | The version, install URLs and other facts pages share             |
-| `src/routes/`         | The pages, search, `llms.txt`, `llms-full.txt` and the sitemap    |
-| `src/changelog/`      | The releases on the changelog page                                |
-| `src/components/`     | What a page can show, the 404 and the "Did this page help?" block |
-| `src/styles.css`      | The brand's colors and fonts, under Fumadocs' names               |
-| `vite/content.ts`     | Turns pages into Markdown for agents, and checks them             |
-| `vite/og.ts`          | Draws the link preview cards                                      |
+| Path              | What it holds                                                     |
+| ----------------- | ----------------------------------------------------------------- |
+| `content/docs/`   | The pages, and `meta.json` with the sidebar                       |
+| `public/images/`  | The images, served at `/docs/images/`                             |
+| `src/facts.ts`    | The version, install URLs and other facts pages share             |
+| `src/pages/`      | The pages, search, `llms.txt`, `llms-full.txt` and the sitemap    |
+| `src/worker.ts`   | The Worker: a page as Markdown for an agent, then Astro           |
+| `src/changelog/`  | The releases on the changelog page                                |
+| `src/components/` | What a page can show, the 404 and the "Did this page help?" block |
+| `src/styles.css`  | The brand's colors and fonts, under Fumadocs' names               |
+| `vite/content.ts` | Turns pages into Markdown for agents, and checks them             |
+| `vite/og.ts`      | Draws the link preview cards                                      |
 
 ## Write a page
 
@@ -88,7 +90,7 @@ irm {{installUrl}}.ps1 | iex
 ```
 ````
 
-A screenshot is six files in `public/docs/images/`: `<name>-dark.webp` and
+A screenshot is six files in `public/images/`: `<name>-dark.webp` and
 `<name>-light.webp` at 2876 × 1798, and copies of both that end in `-1440.webp` and
 `-720.webp`, that many pixels wide.
 
@@ -148,9 +150,15 @@ The website is another Worker, `arakun-website`. It has arakun.ai as its domain.
 `arakun-docs`, has the route `arakun.ai/docs*`, and a route wins over a domain. So this
 Worker gets `/docs` and everything under it, and nothing else.
 
-That is why every file must be under `/docs` too. An asset is found by its full path, so
-the files are in a `docs/` folder: the build's in `docs/assets/` (`vite.config.ts`), and
-ours in `public/docs/`. `pnpm smoke` fails when a page names a file that is anywhere else.
+That is why every file must be under `/docs` too. `base` in `astro.config.ts` puts every
+page, file and API of Astro under `/docs`, and the build writes them into a `docs/` folder,
+because an asset is found by its full path. A file in `public/` is served at `/docs/<file>`.
+`pnpm smoke` fails when a page names a file that is anywhere else.
+
+The build makes an HTML file for every page. The changelog, the search and the files for
+machines are drawn by the Worker on request. A request for a page goes to the Worker first
+(`runWorkerFirst` in `cloudflare.config.ts`), so `src/worker.ts` can answer an agent that
+asks for Markdown. It then serves the file.
 
 The two Workers share the visitor's browser storage. The theme (`theme`) and the answer to
 the cookie banner (`analytics-consent`) come from the website. There is no banner here.

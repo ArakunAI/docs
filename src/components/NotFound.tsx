@@ -1,7 +1,6 @@
 import Link from 'fumadocs-core/link'
 import { buttonVariants } from 'fumadocs-ui/components/ui/button'
 import { useSearchContext } from 'fumadocs-ui/contexts/search'
-import { DocsPage } from 'fumadocs-ui/layouts/notebook/page'
 import { site } from '#/facts'
 import { Raccoon } from './Raccoon'
 
@@ -12,8 +11,11 @@ const START_HERE = [
   { title: 'Keyboard shortcuts', slug: 'keyboard-shortcuts' },
 ]
 
-/** What an address the docs don't have shows. It is sent with status 404. */
-function NotFoundText() {
+/**
+ * What an address the docs don't have shows, inside the docs' header and sidebar. It is
+ * sent with status 404.
+ */
+export function NotFoundText() {
   const { setOpenSearch } = useSearchContext()
   return (
     <div className="not-found">
@@ -54,17 +56,3 @@ function NotFoundText() {
     </div>
   )
 }
-
-/** For an address under /docs/, inside the docs' header and sidebar. */
-export const DocNotFound = () => (
-  <DocsPage breadcrumb={{ enabled: false }} footer={{ enabled: false }}>
-    <NotFoundText />
-  </DocsPage>
-)
-
-/** For any other address that reaches this Worker, such as /docsx. */
-export const NotFound = () => (
-  <main id="not-found-page">
-    <NotFoundText />
-  </main>
-)

@@ -1,0 +1,40 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro'
+import Layout from '#/layouts/Layout.astro'
+import { pageInfo, pageTree, source } from '#/lib/source'
+// A relative path: the browser loads an island by this name, and it would cut one at a #.
+import { Docs } from '../components/Docs'
+
+/** A page of the docs, from content/docs/<slug>.mdx. Built ahead, and served as a file. */
+export const prerender = true
+
+export const getStaticPaths = (() =>
+  source
+    .getPages()
+    // The changelog has its own route: it is drawn on request, with the releases.
+    .filter((entry) => entry.slugs.join('/') !== 'changelog')
+    .map((entry) => ({
+      // The docs home has no slug.
+      params: { slug: entry.slugs.join('/') || undefined },
+      props: { page: entry },
+    }))) satisfies GetStaticPaths
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
+
+const { page } = Astro.props
+const { body: Content, toc } = await page.data.load()
+const info = pageInfo(page)
+---
+
+<Layout page={info}>
+  <Docs
+    page={info}
+    pathname={Astro.url.pathname}
+    toc={toc}
+    transition:persist="docs"
+    tree={await pageTree()}
+    client:load
+  >
+    <Content />
+  </Docs>
+</Layout>

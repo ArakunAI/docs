@@ -1,18 +1,17 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { after, before, test } from 'node:test'
-import type { PreviewServer } from 'vite'
-import { preview } from 'vite'
+import type { PreviewServer } from 'astro'
+import { preview } from 'astro'
 import { facts } from '../src/facts.ts'
 import { CONTENT_DIR, parsePage, readContent } from '../vite/content.ts'
 
 /**
  * Runs the Worker from `pnpm run build` and loads every page and every file the pages name.
- * A component that throws leaves an empty page with status 200, and a file outside /docs
- * would go to the website's Worker. Neither one stops a build, so this looks.
+ * A file outside /docs would go to the website's Worker, and a page can come out without
+ * its text. Neither one stops a build, so this looks.
  */
 
-const ORIGIN = /^https?:\/\/[^/]+/u
 const URLS = /(?:src|href)="(?<url>\/[^"#]*)/gu
 const CSS_URLS = /url\(["']?(?<url>\/[^"')]+)/gu
 const HEADING = /<h[1-6][^>]*\sid="(?<id>[^"]+)"/gu
@@ -40,10 +39,10 @@ const urlsIn = (text: string, pattern: RegExp) =>
   [...text.matchAll(pattern)].map((match) => (match.groups?.url ?? '').replaceAll('&amp;', '&'))
 
 before(async () => {
-  server = await preview({ logLevel: 'error', preview: { port: 4818 } })
-  base = (server.resolvedUrls?.local[0] ?? '').match(ORIGIN)?.[0] ?? ''
+  server = await preview({ logLevel: 'error', server: { port: 4818 } })
+  base = `http://${server.host ?? 'localhost'}:${server.port}`
 })
-after(() => server.close())
+after(() => server.stop())
 
 test('every page has its content, and every file it names is under /docs', async () => {
   const urls = new Set<string>()

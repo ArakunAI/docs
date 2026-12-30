@@ -16,7 +16,7 @@ import { remarkFacts, visit } from './remark-facts.ts'
  */
 
 export const CONTENT_DIR = 'content/docs'
-const IMAGES_DIR = 'public/docs/images'
+const IMAGES_DIR = 'public/images'
 
 export interface Page {
   description: string

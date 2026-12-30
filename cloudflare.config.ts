@@ -1,5 +1,5 @@
 /**
- * Arakun docs: TanStack Start on Cloudflare Workers.
+ * Arakun docs: Astro on Cloudflare Workers.
  * https://developers.cloudflare.com/cf/projects/cloudflare-config/
  */
 import { defineConfig, triggers } from 'cf/config'
@@ -9,7 +9,13 @@ export default defineConfig({
     name: 'arakun-docs',
     compatibilityDate: '2026-11-13',
     compatibilityFlags: ['nodejs_compat'],
-    entrypoint: '@tanstack/react-start/server-entry',
+    entrypoint: './src/worker.ts',
+    // The build makes a file for every page, and Cloudflare serves a file without running
+    // the Worker. A page goes to the Worker first, so it can answer an agent that asks for
+    // Markdown (src/worker.ts). The files no agent asks for stay free of it.
+    assets: {
+      runWorkerFirst: ['/docs', '/docs/*', '!/docs/_astro/*', '!/docs/images/*', '!/docs/og/*'],
+    },
     // Only the route below serves the docs; no workers.dev address.
     workersDev: false,
     // The website's Worker has arakun.ai as its domain. A route wins over a domain, so this

@@ -5,7 +5,7 @@ const HEIGHT = 1798
 const SMALLER = [720, 1440]
 
 /**
- * A screenshot of the app in both themes: public/docs/images/<name>-dark.webp and
+ * A screenshot of the app in both themes: public/images/<name>-dark.webp and
  * <name>-light.webp, each with a 720 and a 1440 pixel copy. The browser loads only the one
  * that shows, since a lazy image that is hidden is never fetched.
  */

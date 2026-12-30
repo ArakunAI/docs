@@ -3,9 +3,10 @@ node_modules
 *.local
 .env
 .dev.vars*
-.tanstack
 
 # cf: the build output, the generated Worker types and local dev state.
 .cloudflare/
-# Fumadocs MDX's cache.
-.source/
+
+# Astro: the build and its generated types.
+dist/
+.astro/

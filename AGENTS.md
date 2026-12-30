@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-The documentation at arakun.ai/docs: Fumadocs on TanStack Start, a Cloudflare Worker,
+The documentation at arakun.ai/docs: Fumadocs on Astro, a Cloudflare Worker,
 managed with pnpm. The app is ArakunAI/arakun, and the website is a third repository.
 [README.md](README.md) says where things are, how to write a page and how it is served.
 Read it first.
@@ -24,7 +24,7 @@ Read it first.
 - **No analytics cookie without consent.** `src/lib/analytics.ts` does what the website's
   `src/analytics.ts` does: cookieless until the website's banner is accepted.
 - **Never keep what a reader types in the search:** not in an address, a log or PostHog.
-- Fumadocs, TanStack Start and `cf` are newer than you may know. Read their installed
+- Fumadocs, Astro and `cf` are newer than you may know. Read their installed
   types, or their docs, before you use them.
 - Write plain, short sentences. Comments say why, not what.
 - Use the colors in `src/styles.css`. Look at a visible change in both themes and at a

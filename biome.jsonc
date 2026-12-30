@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": ["ultracite/biome/core", "ultracite/biome/react", "ultracite/biome/tanstack"],
+  "extends": ["ultracite/biome/core", "ultracite/biome/react", "ultracite/biome/astro"],
   "files": {
     // The SVGs are artwork, served and used as they are.
     "includes": ["!**/*.svg"]
@@ -64,9 +64,8 @@
       }
     },
     {
-      // TanStack Router reads the route from the file name, such as
-      // docs.llms[.]txt.ts for /docs/llms.txt.
-      "includes": ["src/routes/**"],
+      // Astro reads the route from the file name, such as [...slug].astro and llms.txt.ts.
+      "includes": ["src/pages/**"],
       "linter": {
         "rules": {
           "style": {

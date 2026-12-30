@@ -52,14 +52,6 @@ jobs:
       # Needs no account or token.
       - run: pnpm exec cf deploy --prebuilt --dry-run
 
-      # The build writes the route tree. A stale copy hides type errors.
-      - name: Route tree is up to date
-        run: |
-          if ! git diff --exit-code -- src/routeTree.gen.ts; then
-            echo "::error::src/routeTree.gen.ts is out of date. Run 'pnpm build' and commit it."
-            exit 1
-          fi
-
   deploy:
     name: Deploy to arakun.ai/docs
     needs: build
