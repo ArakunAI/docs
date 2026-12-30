@@ -16,6 +16,7 @@ const URLS = /(?:src|href)="(?<url>\/[^"#]*)/gu
 const CSS_URLS = /url\(["']?(?<url>\/[^"')]+)/gu
 const HEADING = /<h[1-6][^>]*\sid="(?<id>[^"]+)"/gu
 const PAGE = 'id="nd-page"'
+const CURRENT = /<a [^>]*data-active="true"[^>]*>/gu
 
 const groups = await readContent(process.cwd())
 const pages = await Promise.all(
@@ -57,6 +58,10 @@ test('every page has its content, and every file it names is under /docs', async
       [...ids].filter((id) => !shown.includes(id)),
       [],
       `${path} misses headings`
+    )
+    assert.ok(
+      body.match(CURRENT)?.some((link) => link.includes(`href="${path}"`)),
+      `${path} is not lit in the sidebar`
     )
     for (const url of urlsIn(body, URLS)) {
       urls.add(url)

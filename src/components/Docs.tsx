@@ -57,7 +57,7 @@ export interface DocsProps {
   children?: ReactNode
   /** Left out for the 404. */
   page?: PageInfo
-  /** `Astro.url.pathname`: the sidebar lights the page it names. */
+  /** The page's address, without .html: the sidebar lights the page it names. */
   pathname: string
   toc?: TOCItemType[]
   tree: SerializedPageTree
